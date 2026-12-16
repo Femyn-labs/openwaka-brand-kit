@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1200, height=630" />
+<title>OpenWaka kit: OG image</title>
+<script src="assets/lib/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/openwaka-tokens.css" /><link rel="stylesheet" href="assets/openwaka.css" />
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #1029D6; }
+  #root { position: relative; width: 1200px; height: 630px; overflow: hidden; }
+  .giant { position: absolute; left: 630px; top: -75px; width: 780px; height: 780px; }
+  .lock { position: absolute; left: 72px; top: 60px; font-size: 40px; color: #FFFFFF; }
+  .eb { position: absolute; left: 72px; top: 178px; font-size: 24px; font-weight: 600; color: rgba(255,255,255,.72); }
+  .head { position: absolute; left: 72px; top: 176px; width: 600px; font-size: 68px; color: #FFFFFF; }
+  .head .ow-k { color: #B7C2F8; }
+  .apps { position: absolute; left: 72px; bottom: 64px; display: flex; align-items: center; gap: 22px; font-size: 24px; color: rgba(255,255,255,.85); font-weight: 500; }
+  .apps img { height: 34px; width: 34px; display: block; }
+  .apps .t { margin-left: -6px; }
+</style>
+</head>
+<body>
+<div id="root" class="ow ow-field-blue" data-composition-id="main" data-start="0" data-duration="1.2" data-width="1200" data-height="630" data-fps="60">
+  <img class="giant" id="giant" src="assets/brand/waka-avatar-white.svg" />
+  <div class="lock ow-lockup" id="lk"><img class="ow-face" src="assets/brand/waka-avatar-white.svg" />OpenWaka</div>
+  
+  <h1 class="ow-h head" id="hd">Meet Waka, your AI coworker.</h1>
+  <div class="apps ow-t" id="apps"><img src="assets/logos/slack-white.svg" /><img src="assets/logos/whatsapp-white.svg" /><img src="assets/logos/telegram-white.svg" /><span class="t">and web chat</span></div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.from("#giant", { x: 160, opacity: 0, duration: 0.5, ease: "power3.out" }, 0.05)
+    .from("#lk", { y: 20, opacity: 0, duration: 0.3, ease: "power3.out" }, 0.1)
+    
+    .from("#hd", { y: 36, opacity: 0, duration: 0.4, ease: "power3.out" }, 0.2)
+    .from("#apps > *", { y: 16, opacity: 0, duration: 0.3, ease: "power3.out", stagger: 0.06 }, 0.45);
+  tl.set({}, {}, 1.2);
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

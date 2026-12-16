@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1500, height=500" />
+<title>OpenWaka kit: X and LinkedIn header</title>
+<script src="assets/lib/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/openwaka-tokens.css" /><link rel="stylesheet" href="assets/openwaka.css" />
+<style>
+  html, body { margin: 0; width: 1500px; height: 500px; overflow: hidden; background: #1029D6; }
+  #root { position: relative; width: 1500px; height: 500px; overflow: hidden; }
+  /* Safe area: the avatar covers the bottom-left 400x200 on mobile, so all text starts at x=420 */
+  .face { position: absolute; left: 1100px; top: -10px; width: 520px; height: 520px; }
+  .lock { position: absolute; left: 420px; top: 88px; font-size: 44px; color: #FFFFFF; }
+  .head { position: absolute; left: 420px; top: 164px; font-size: 62px; color: #FFFFFF; line-height: 1.04; }
+  .sub { position: absolute; left: 420px; top: 322px; display: flex; align-items: center; gap: 14px; color: rgba(255,255,255,.88); font-size: 22px; font-weight: 500; white-space: nowrap; }
+  .sub img { height: 26px; width: auto; display: block; }
+  .logos { position: absolute; left: 420px; top: 372px; display: flex; align-items: center; gap: 22px; }
+  .logos img { height: 30px; width: auto; display: block; }
+</style>
+</head>
+<body>
+<div id="root" class="ow ow-field-blue" data-composition-id="main" data-start="0" data-duration="1.2" data-width="1500" data-height="500" data-fps="60">
+  <img class="face ow-face" id="face" src="assets/brand/waka-avatar-white.svg" />
+  <div class="lock ow-lockup" id="lk"><img class="ow-face" src="assets/brand/waka-avatar-white.svg" />OpenWaka</div>
+  <h1 class="head ow-h" id="hd">Meet Waka,<br>your AI coworker.</h1>
+  <div class="sub ow-t" id="sb"><span>Ask it in Slack, WhatsApp, Telegram or the browser. Open source.</span></div>
+  <div class="logos" id="lg"><img src="assets/logos/slack-white.svg" /><img src="assets/logos/whatsapp-white.svg" /><img src="assets/logos/telegram-white.svg" /></div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.from("#face", { x: 200, opacity: 0, duration: 0.5, ease: "power3.out" }, 0.05)
+    .from("#lk", { y: 20, opacity: 0, duration: 0.4, ease: "power3.out" }, 0.15)
+    .from("#hd", { y: 24, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.22)
+    .from("#sb", { y: 16, opacity: 0, duration: 0.4, ease: "power3.out" }, 0.34)
+    .from("#lg img", { y: 12, opacity: 0, duration: 0.3, ease: "power3.out", stagger: 0.06 }, 0.42);
+  tl.set({}, {}, 1.2);
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1080" />
+<title>OpenWaka kit: credits square</title>
+<script src="assets/lib/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/openwaka-tokens.css" /><link rel="stylesheet" href="assets/openwaka.css" />
+<style>
+  html, body { margin: 0; width: 1080px; height: 1080px; overflow: hidden; background: #B7C2F8; }
+  #root { position: relative; width: 1080px; height: 1080px; overflow: hidden; }
+  .card { position: absolute; left: 90px; top: 150px; width: 900px; height: 740px; border-radius: 40px; background: #fff; box-shadow: var(--ow-shadow-lift); padding: 72px 72px 0; }
+  .num { font-size: 250px; color: var(--ow-color-brand-waka); white-space: nowrap; margin-left: -8px; letter-spacing: -0.035em; }
+  .lbl { font-family: var(--ow-font-family-display); font-weight: 600; letter-spacing: -0.035em; font-size: 84px; line-height: 1; margin-top: 28px; }
+  .line { font-size: 31px; line-height: 1.4; color: var(--ow-color-ink-700); margin-top: 26px; width: 640px; }
+  .btn { position: absolute; left: 72px; bottom: 60px; font-size: 32px; padding: 0 1.6em; height: 84px; }
+  .ball { position: absolute; left: 790px; top: 14px; width: 250px; height: 250px; transform: rotate(8deg); filter: drop-shadow(0 22px 28px rgba(16,41,214,.28)); }
+  .url { position: absolute; left: 90px; bottom: 74px; font-size: 32px; color: var(--ow-color-ink-900); }
+  .lock { position: absolute; right: 90px; bottom: 70px; font-size: 44px; }
+</style>
+</head>
+<body>
+<div id="root" class="ow ow-field-periwinkle" data-composition-id="main" data-start="0" data-duration="1.3" data-width="1080" data-height="1080" data-fps="60">
+  <div class="card" id="card">
+    <div class="num ow-num" id="num">20,000</div>
+    <div class="lbl" id="lbl">free credits</div>
+    <div class="line ow-t" id="line">for your first team. They never expire.<br />Add teammates at no extra cost.</div>
+    <div class="btn ow-btn is-blue ow-t" id="btn">Start free</div>
+  </div>
+  <img class="ball" id="ball" src="assets/brand/waka-ball.svg" />
+  <div class="url ow-mono" id="url">openwaka.com/pricing</div>
+  <div class="lock ow-lockup" id="lk"><img class="ow-face" src="assets/brand/waka-mark.svg" />OpenWaka</div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.from("#card", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out" }, 0.05)
+    .from("#num", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 0.25)
+    .from("#lbl, #line", { y: 20, opacity: 0, duration: 0.35, ease: "power3.out", stagger: 0.06 }, 0.35)
+    .from("#btn", { scale: 0.85, opacity: 0, duration: 0.35, ease: "back.out(1.6)" }, 0.55)
+    .from("#ball", { y: 50, opacity: 0, duration: 0.45, ease: "back.out(1.6)" }, 0.5)
+    .from("#url, #lk", { opacity: 0, duration: 0.3, ease: "power2.out", stagger: 0.06 }, 0.8);
+  tl.set({}, {}, 1.3);
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

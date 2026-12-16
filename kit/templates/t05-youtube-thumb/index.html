@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1280, height=720" />
+<title>OpenWaka kit: YouTube thumbnail</title>
+<script src="assets/lib/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/openwaka-tokens.css" /><link rel="stylesheet" href="assets/openwaka.css" />
+<style>
+  html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: #FFFFFF; }
+  #root { position: relative; width: 1280px; height: 720px; overflow: hidden; }
+  .head { position: absolute; left: 64px; top: 138px; font-size: 114px; line-height: 1.0; white-space: nowrap; }
+  .head span.l { display: block; }
+  .mapcard { position: absolute; left: 728px; top: 96px; width: 500px; height: 484px; padding: 14px; border-radius: 28px; }
+  .mapcard svg { display: block; width: 472px; height: 454px; border-radius: 18px; }
+  .ball { position: absolute; left: 628px; top: 356px; width: 316px; height: auto; filter: drop-shadow(0 22px 28px rgba(10,10,10,.22)); }
+  .lock { position: absolute; left: 64px; bottom: 56px; font-size: 40px; }
+</style>
+</head>
+<body>
+<div id="root" class="ow ow-floor" data-composition-id="main" data-start="0" data-duration="1.2" data-width="1280" data-height="720" data-fps="60">
+  <h1 class="ow-h head"><span class="l" id="l1">Waka found</span><span class="l ow-k" id="l2">50 clinics.</span></h1>
+  <div class="mapcard ow-card" id="card">
+    <svg viewBox="0 0 512 492" xmlns="http://www.w3.org/2000/svg">
+      <rect width="512" height="492" fill="#ECEEE6"/>
+      <g stroke="#FFFFFF" stroke-width="9">
+        <path d="M0 40H512M0 120H512M0 200H512M0 280H512M0 360H512M0 440H512"/>
+        <path d="M40 0V492M120 0V492M200 0V492M280 0V492M360 0V492M440 0V492"/>
+      </g>
+      <rect x="300" y="46" width="140" height="94" rx="8" fill="#D6EBD2"/>
+      <rect x="40" y="300" width="130" height="110" rx="8" fill="#D6EBD2"/>
+      <path d="M214 0 C 252 110, 150 190, 196 300 S 214 440, 190 492 L 250 492 C 280 430, 240 360, 262 290 C 290 200, 330 110, 276 0 Z" fill="#B9D6EE"/>
+      <path d="M0 200 L 512 172" stroke="#FBE0A0" stroke-width="16"/>
+      <path d="M390 0 L 372 492" stroke="#FBE0A0" stroke-width="13"/>
+      <g fill="#8E9DF1"><circle cx="86" cy="74" r="11"/><circle cx="318" cy="244" r="11"/><circle cx="450" cy="300" r="11"/><circle cx="96" cy="250" r="11"/><circle cx="340" cy="420" r="11"/><circle cx="430" cy="110" r="11"/></g>
+    </svg>
+    <svg id="pins" viewBox="0 0 512 492" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:14px;top:14px;width:472px;height:454px">
+      <g id="p1"><circle cx="150" cy="150" r="31" fill="#FFFFFF" stroke="#1029D6" stroke-width="4"/><circle cx="150" cy="150" r="22" fill="#1029D6"/><text x="150" y="159" text-anchor="middle" font-family="OW Outfit" font-weight="600" font-size="26" fill="#FFFFFF">1</text></g>
+      <g id="p2"><circle cx="342" cy="124" r="31" fill="#FFFFFF" stroke="#1029D6" stroke-width="4"/><circle cx="342" cy="124" r="22" fill="#1029D6"/><text x="342" y="133" text-anchor="middle" font-family="OW Outfit" font-weight="600" font-size="26" fill="#FFFFFF">2</text></g>
+      <g id="p3"><circle cx="410" cy="360" r="31" fill="#FFFFFF" stroke="#1029D6" stroke-width="4"/><circle cx="410" cy="360" r="22" fill="#1029D6"/><text x="410" y="369" text-anchor="middle" font-family="OW Outfit" font-weight="600" font-size="26" fill="#FFFFFF">3</text></g>
+    </svg>
+  </div>
+  <img class="ball" id="ball" src="assets/brand/waka-ball.svg" />
+  <div class="lock ow-lockup" id="lk"><img class="ow-face" src="assets/brand/waka-mark.svg" />OpenWaka</div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.from("#l1", { y: 40, opacity: 0, duration: 0.4, ease: "power3.out" }, 0.05)
+    .from("#l2", { y: 40, opacity: 0, duration: 0.4, ease: "power3.out" }, 0.11)
+    .from("#card", { y: 40, opacity: 0, duration: 0.4, ease: "power3.out" }, 0.12)
+    .from("#p1, #p2, #p3", { scale: 0.3, opacity: 0, transformOrigin: "50% 50%", duration: 0.3, ease: "back.out(1.6)", stagger: 0.06 }, 0.4)
+    .from("#ball", { y: 60, scale: 0.85, opacity: 0, transformOrigin: "50% 100%", duration: 0.5, ease: "back.out(1.6)" }, 0.3)
+    .from("#lk", { opacity: 0, duration: 0.3, ease: "power3.out" }, 0.5);
+  tl.set({}, {}, 1.2);
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

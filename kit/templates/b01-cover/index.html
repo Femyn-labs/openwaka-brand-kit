@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1920, height=1080" />
+<title>OpenWaka kit: cover</title>
+<script src="assets/lib/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/openwaka-tokens.css" /><link rel="stylesheet" href="assets/openwaka.css" />
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #1029D6; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+  #face { position: absolute; left: 1180px; top: 40px; width: 1000px; height: 1000px; }
+  #lk { position: absolute; left: 120px; top: 110px; font-size: 56px; color: #FFFFFF; }
+  #hd { position: absolute; left: 120px; top: 430px; font-size: 150px; line-height: 1; color: #FFFFFF; width: 1000px; }
+  #sub { position: absolute; left: 124px; top: 770px; font-size: 32px; line-height: 1.4; color: rgba(255,255,255,.78); width: 900px; }
+  #date { position: absolute; left: 124px; bottom: 100px; font-size: 24px; color: rgba(255,255,255,.6); }
+</style>
+</head>
+<body>
+<div id="root" class="ow ow-field-blue" data-composition-id="main" data-start="0" data-duration="1.5" data-width="1920" data-height="1080" data-fps="60">
+  <img id="face" src="assets/brand/waka-avatar-white.svg" />
+  <div id="lk" class="ow-lockup"><img class="ow-face" src="assets/brand/waka-avatar-white.svg" />OpenWaka</div>
+  <h1 class="ow-h" id="hd">The OpenWaka<br />brand kit.</h1>
+  <p class="ow-t" id="sub">Marks, type, colour, surfaces and templates for OpenWaka: the site, the docs, the blog, social and film.</p>
+  <div class="ow-mono" id="date">openwaka.com · December 2026</div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.from("#face", { x: 420, rotation: 18, duration: 0.7, ease: "power3.out" }, 0.05)
+    .from("#lk", { y: 24, opacity: 0, duration: 0.4, ease: "power3.out" }, 0.2)
+    .from("#hd", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out" }, 0.3)
+    .from("#sub, #date", { y: 24, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.06 }, 0.5);
+  tl.set({}, {}, 1.5);
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

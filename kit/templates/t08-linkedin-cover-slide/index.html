@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1350" />
+<title>OpenWaka kit: carousel cover slide</title>
+<script src="assets/lib/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/openwaka-tokens.css" /><link rel="stylesheet" href="assets/openwaka.css" />
+<style>
+  html, body { margin: 0; width: 1080px; height: 1350px; overflow: hidden; background: #D9BEDD; }
+  #root { position: relative; width: 1080px; height: 1350px; overflow: hidden; }
+  .head { position: absolute; left: 80px; top: 110px; width: 920px; font-size: 124px; }
+  .stack { position: absolute; left: 0; top: 640px; width: 1080px; height: 520px; }
+  .rc { position: absolute; left: 150px; width: 780px; height: 132px; display: flex; align-items: center; gap: 28px; padding: 0 36px; border-radius: 22px; }
+  .rc img { width: 56px; height: 56px; object-fit: contain; flex: none; }
+  .rc .app { font-size: 22px; font-weight: 500; color: var(--ow-color-ink-500); margin-bottom: 4px; }
+  .rc .txt { font-size: 34px; font-weight: 600; color: var(--ow-color-ink-900); letter-spacing: -0.02em; white-space: nowrap; }
+  #c1 { top: 0; transform: rotate(-3deg); }
+  #c2 { top: 160px; transform: rotate(1.5deg); }
+  #c3 { top: 322px; transform: rotate(-2deg); }
+  .page { position: absolute; left: 80px; bottom: 72px; font-size: 30px; font-weight: 500; }
+  .lock { position: absolute; right: 80px; bottom: 66px; font-size: 44px; }
+</style>
+</head>
+<body>
+<div id="root" class="ow ow-field-lilac" data-composition-id="main" data-start="0" data-duration="1.4" data-width="1080" data-height="1350" data-fps="60">
+  <h1 class="head ow-h" id="hd">Waka posts the report <span class="ow-k">every Monday</span>.</h1>
+  <div class="stack">
+    <div class="rc ow-card" id="c3"><img src="assets/logos/google-sheets.svg" /><div><div class="app ow-t">Monday, 9:00 AM</div><div class="txt ow-t">Weekly store report.xlsx</div></div></div>
+    <div class="rc ow-card" id="c2"><img src="assets/brand/waka-mark.svg" /><div><div class="app ow-t">Waka</div><div class="txt ow-t">Scheduled. Approved by Leo.</div></div></div>
+    <div class="rc ow-card" id="c1"><img src="assets/logos/slack.svg" /><div><div class="app ow-t">Leo in #reports</div><div class="txt ow-t">Every Monday at 9 AM, please.</div></div></div>
+  </div>
+  <div class="page ow-foot" id="pg" style="color:#3A3A40">1/5</div>
+  <div class="lock ow-lockup" id="lk"><img class="ow-face" src="assets/brand/waka-mark.svg" />OpenWaka</div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.from("#hd", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out" }, 0.05)
+    .from("#c1", { y: 120, opacity: 0, duration: 0.5, ease: "power3.out" }, 0.3)
+    .from("#c2", { y: 120, opacity: 0, duration: 0.5, ease: "power3.out" }, 0.36)
+    .from("#c3", { y: 120, opacity: 0, duration: 0.5, ease: "power3.out" }, 0.42)
+    .from("#pg, #lk", { opacity: 0, duration: 0.3, ease: "power2.out" }, 0.7);
+  tl.set({}, {}, 1.4);
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

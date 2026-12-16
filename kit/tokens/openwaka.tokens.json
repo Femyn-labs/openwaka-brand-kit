@@ -1,0 +1,459 @@
+{
+  "color": {
+    "blue": {
+      "50": {
+        "$value": "#F3F5FE",
+        "$type": "color"
+      },
+      "100": {
+        "$value": "#E3E8FD",
+        "$type": "color"
+      },
+      "200": {
+        "$value": "#B7C2F8",
+        "$type": "color"
+      },
+      "300": {
+        "$value": "#7D93F6",
+        "$type": "color"
+      },
+      "400": {
+        "$value": "#4A5FF0",
+        "$type": "color"
+      },
+      "500": {
+        "$value": "#1029D6",
+        "$type": "color"
+      },
+      "600": {
+        "$value": "#0D23BC",
+        "$type": "color"
+      },
+      "700": {
+        "$value": "#0A1DA2",
+        "$type": "color"
+      },
+      "800": {
+        "$value": "#07178B",
+        "$type": "color"
+      },
+      "900": {
+        "$value": "#020A54",
+        "$type": "color"
+      },
+      "950": {
+        "$value": "#01032A",
+        "$type": "color"
+      }
+    },
+    "brand": {
+      "waka": {
+        "$value": "{color.blue.500}",
+        "$type": "color",
+        "$description": "The logo blue. The one brand blue (decided 16 Dec 2026)."
+      },
+      "night": {
+        "$value": "{color.blue.800}",
+        "$type": "color",
+        "$description": "The one dark surface: stat cards, announcements, end cards."
+      }
+    },
+    "ink": {
+      "900": {
+        "$value": "#0A0A0A",
+        "$type": "color",
+        "$description": "All text. Never navy."
+      },
+      "700": {
+        "$value": "#3A3A40",
+        "$type": "color"
+      },
+      "500": {
+        "$value": "#6E6E73",
+        "$type": "color",
+        "$description": "Secondary text, footnotes."
+      },
+      "300": {
+        "$value": "#A8A8AE",
+        "$type": "color",
+        "$description": "Placeholders, timestamps."
+      }
+    },
+    "surface": {
+      "white": {
+        "$value": "#FFFFFF",
+        "$type": "color"
+      },
+      "wash": {
+        "$value": "#F1F2F6",
+        "$type": "color",
+        "$description": "Chips, inputs, quiet panels (V3 chip ground)."
+      },
+      "line": {
+        "$value": "#E6E6EA",
+        "$type": "color",
+        "$description": "Hairlines and card borders."
+      }
+    },
+    "field": {
+      "mint": {
+        "$value": "#A6E0B8",
+        "$type": "color",
+        "$description": "V3 'Waka works in WhatsApp' cut."
+      },
+      "sky": {
+        "$value": "#A3D2EC",
+        "$type": "color",
+        "$description": "V3 'Waka works in [all apps]' cut."
+      },
+      "periwinkle": {
+        "$value": "{color.blue.200}",
+        "$type": "color",
+        "$description": "V3 Orders sheet ground."
+      },
+      "lilac": {
+        "$value": "#D9BEDD",
+        "$type": "color",
+        "$description": "V3 opener field."
+      },
+      "grey": {
+        "$value": "#E8E8EB",
+        "$type": "color",
+        "$description": "The pain world, before Waka arrives."
+      },
+      "paper": {
+        "$value": "#FDF8EE",
+        "$type": "color",
+        "$description": "The site's warm paper, for the team's drawings."
+      }
+    },
+    "status": {
+      "done": {
+        "$value": "#2FB67C",
+        "$type": "color"
+      },
+      "failed": {
+        "$value": "#E5302F",
+        "$type": "color"
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "display": {
+        "$value": [
+          "OW Outfit",
+          "Outfit",
+          "sans-serif"
+        ],
+        "$type": "fontFamily",
+        "$description": "Headlines and numbers. 600, tracking -0.035em. As in the V1 to V3 films."
+      },
+      "banner": {
+        "$value": [
+          "OW Jakarta",
+          "Plus Jakarta Sans",
+          "sans-serif"
+        ],
+        "$type": "fontFamily",
+        "$description": "The heavy banner face and the 'Waka' wordmark. 800."
+      },
+      "text": {
+        "$value": [
+          "OW Inter",
+          "Inter",
+          "sans-serif"
+        ],
+        "$type": "fontFamily",
+        "$description": "Text and product UI. cv08 on."
+      },
+      "mono": {
+        "$value": [
+          "OW Mono",
+          "Geist Mono",
+          "monospace"
+        ],
+        "$type": "fontFamily",
+        "$description": "Typed prompts, URLs, machine text."
+      }
+    },
+    "weight": {
+      "regular": {
+        "$value": 400,
+        "$type": "fontWeight"
+      },
+      "medium": {
+        "$value": 500,
+        "$type": "fontWeight"
+      },
+      "semibold": {
+        "$value": 600,
+        "$type": "fontWeight"
+      },
+      "bold": {
+        "$value": 700,
+        "$type": "fontWeight"
+      },
+      "heavy": {
+        "$value": 800,
+        "$type": "fontWeight"
+      }
+    },
+    "tracking": {
+      "display": {
+        "$value": "-0.035em",
+        "$type": "dimension"
+      },
+      "banner": {
+        "$value": "-0.04em",
+        "$type": "dimension"
+      },
+      "wordmark": {
+        "$value": "-0.045em",
+        "$type": "dimension"
+      },
+      "text": {
+        "$value": "-0.011em",
+        "$type": "dimension"
+      }
+    }
+  },
+  "size": {
+    "canvas": {
+      "mega": {
+        "$value": "240px",
+        "$type": "dimension"
+      },
+      "xl": {
+        "$value": "172px",
+        "$type": "dimension"
+      },
+      "l": {
+        "$value": "128px",
+        "$type": "dimension"
+      },
+      "m": {
+        "$value": "96px",
+        "$type": "dimension"
+      },
+      "s": {
+        "$value": "64px",
+        "$type": "dimension"
+      },
+      "xs": {
+        "$value": "44px",
+        "$type": "dimension"
+      },
+      "ui-l": {
+        "$value": "34px",
+        "$type": "dimension"
+      },
+      "ui": {
+        "$value": "28px",
+        "$type": "dimension"
+      },
+      "ui-s": {
+        "$value": "23px",
+        "$type": "dimension"
+      },
+      "foot": {
+        "$value": "19px",
+        "$type": "dimension"
+      }
+    },
+    "web": {
+      "h1": {
+        "$value": "72px",
+        "$type": "dimension"
+      },
+      "h2": {
+        "$value": "52px",
+        "$type": "dimension"
+      },
+      "h3": {
+        "$value": "32px",
+        "$type": "dimension"
+      },
+      "h4": {
+        "$value": "22px",
+        "$type": "dimension"
+      },
+      "lead": {
+        "$value": "20px",
+        "$type": "dimension"
+      },
+      "body": {
+        "$value": "17px",
+        "$type": "dimension"
+      },
+      "small": {
+        "$value": "14px",
+        "$type": "dimension"
+      },
+      "micro": {
+        "$value": "12px",
+        "$type": "dimension"
+      }
+    }
+  },
+  "space": {
+    "4": {
+      "$value": "4px",
+      "$type": "dimension"
+    },
+    "8": {
+      "$value": "8px",
+      "$type": "dimension"
+    },
+    "12": {
+      "$value": "12px",
+      "$type": "dimension"
+    },
+    "16": {
+      "$value": "16px",
+      "$type": "dimension"
+    },
+    "24": {
+      "$value": "24px",
+      "$type": "dimension"
+    },
+    "32": {
+      "$value": "32px",
+      "$type": "dimension"
+    },
+    "48": {
+      "$value": "48px",
+      "$type": "dimension"
+    },
+    "64": {
+      "$value": "64px",
+      "$type": "dimension"
+    },
+    "96": {
+      "$value": "96px",
+      "$type": "dimension"
+    },
+    "128": {
+      "$value": "128px",
+      "$type": "dimension"
+    }
+  },
+  "radius": {
+    "xs": {
+      "$value": "6px",
+      "$type": "dimension"
+    },
+    "s": {
+      "$value": "10px",
+      "$type": "dimension"
+    },
+    "m": {
+      "$value": "14px",
+      "$type": "dimension"
+    },
+    "l": {
+      "$value": "18px",
+      "$type": "dimension"
+    },
+    "xl": {
+      "$value": "24px",
+      "$type": "dimension"
+    },
+    "2xl": {
+      "$value": "32px",
+      "$type": "dimension"
+    },
+    "pill": {
+      "$value": "999px",
+      "$type": "dimension"
+    }
+  },
+  "shadow": {
+    "soft": {
+      "$value": "0 1px 2px rgba(10,10,10,.06), 0 6px 16px rgba(10,10,10,.08)",
+      "$type": "shadow",
+      "$description": "Chips, small cards (V3)."
+    },
+    "card": {
+      "$value": "0 2px 3px rgba(10,10,10,.08), 0 10px 24px rgba(10,10,10,.14)",
+      "$type": "shadow",
+      "$description": "Result cards (V3)."
+    },
+    "lift": {
+      "$value": "0 1px 2px rgba(10,10,10,.06), 0 18px 44px rgba(10,10,10,.12), 0 60px 120px rgba(10,10,10,.12)",
+      "$type": "shadow",
+      "$description": "The hero app window (V3)."
+    },
+    "blue": {
+      "$value": "0 2px 4px rgba(16,41,214,.18), 0 14px 32px rgba(16,41,214,.22)",
+      "$type": "shadow",
+      "$description": "Blue buttons and the Waka note."
+    }
+  },
+  "motion": {
+    "ease": {
+      "enter": {
+        "$value": [
+          0.165,
+          0.84,
+          0.44,
+          1
+        ],
+        "$type": "cubicBezier",
+        "$description": "power3.out, 65 uses in V3."
+      },
+      "settle": {
+        "$value": [
+          0.215,
+          0.61,
+          0.355,
+          1
+        ],
+        "$type": "cubicBezier",
+        "$description": "power2.out, 48 uses."
+      },
+      "move": {
+        "$value": [
+          0.645,
+          0.045,
+          0.355,
+          1
+        ],
+        "$type": "cubicBezier",
+        "$description": "power2.inOut, camera and carries."
+      },
+      "exit": {
+        "$value": [
+          0.55,
+          0.055,
+          0.675,
+          0.19
+        ],
+        "$type": "cubicBezier",
+        "$description": "power2.in."
+      }
+    },
+    "duration": {
+      "tick": {
+        "$value": "0.12s",
+        "$type": "duration"
+      },
+      "quick": {
+        "$value": "0.18s",
+        "$type": "duration"
+      },
+      "base": {
+        "$value": "0.3s",
+        "$type": "duration"
+      },
+      "slow": {
+        "$value": "0.5s",
+        "$type": "duration"
+      }
+    },
+    "stagger": {
+      "$value": "0.06s",
+      "$type": "duration"
+    }
+  }
+}

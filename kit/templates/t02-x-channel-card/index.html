@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1920, height=1080" />
+<title>OpenWaka kit: X channel card</title>
+<script src="assets/lib/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/openwaka-tokens.css" /><link rel="stylesheet" href="assets/openwaka.css" />
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #FFFFFF; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+  .head { position: absolute; left: 96px; top: 250px; font-size: 168px; line-height: 1.04; }
+  .head .wa { display: inline-block; vertical-align: -0.12em; margin-left: .03em; }
+  .head .wa img { display: block; width: .86em; height: .86em; }
+  .foot { position: absolute; left: 96px; bottom: 190px; width: 640px; font-size: 24px; line-height: 1.4; color: rgba(10,10,10,.62); }
+  .lock { position: absolute; left: 96px; bottom: 84px; font-size: 48px; }
+
+  /* iPhone Duo, opened flat: 164.6 x 117.8 mm, so 1.397 : 1. Star white titanium, polished edge. */
+  #duo { position: absolute; left: 872px; top: 188px; width: 992px; height: 710px; border-radius: 60px; padding: 8px; box-sizing: border-box;
+    background: linear-gradient(152deg, #FBFBFC 0%, #C7C9CF 22%, #F2F3F5 46%, #B4B7BE 70%, #ECEDF0 100%);
+    box-shadow: inset 0 0 0 1px rgba(10,10,10,.10), 0 1px 2px rgba(10,10,10,.22), 0 18px 40px rgba(16,24,40,.14), 0 50px 110px rgba(16,24,40,.20); }
+  #duo .hinge { position: absolute; left: 50%; width: 4px; margin-left: -2px; height: 8px; background: linear-gradient(90deg, #8E9199, #D9DBE0, #8E9199); }
+  #duo .hinge.t { top: 0; } #duo .hinge.b { bottom: 0; }
+  #bez { width: 100%; height: 100%; border-radius: 52px; background: #0A0A0A; padding: 13px; box-sizing: border-box; }
+  #scr { position: relative; width: 100%; height: 100%; border-radius: 40px; overflow: hidden; display: flex; background: #FFFFFF; color: #111B21; }
+  .crease { position: absolute; top: 0; bottom: 0; left: 50%; width: 46px; margin-left: -23px; z-index: 6; pointer-events: none;
+    background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.045) 38%, rgba(255,255,255,.10) 50%, rgba(0,0,0,.045) 62%, rgba(0,0,0,0) 100%); }
+  .sb { position: absolute; left: 0; right: 0; top: 0; height: 34px; display: flex; justify-content: space-between; align-items: center; padding: 4px 30px 0 34px; font-size: 16px; font-weight: 600; z-index: 7; box-sizing: border-box; }
+  .sb .ic { display: flex; gap: 7px; align-items: center; }
+  .sb .bat { width: 25px; height: 12px; border: 1.5px solid #111B21; border-radius: 4px; position: relative; box-sizing: border-box; padding: 1.5px; }
+  .sb .bat i { display: block; height: 100%; width: 78%; background: #111B21; border-radius: 1.5px; }
+
+  /* left half: the chat list */
+  .list { width: 50%; height: 100%; padding: 40px 0 0; box-sizing: border-box; background: #FFFFFF; border-right: 1px solid #E9EDEF; display: flex; flex-direction: column; }
+  .list .top { display: flex; justify-content: space-between; align-items: center; padding: 6px 22px 0 24px; }
+  .list h3 { margin: 0; font-size: 31px; font-weight: 700; letter-spacing: -0.02em; }
+  .list .tic { display: flex; gap: 14px; align-items: center; }
+  .list .plus { width: 30px; height: 30px; border-radius: 50%; background: #1DAA61; position: relative; }
+  .list .plus::before, .list .plus::after { content: ""; position: absolute; left: 50%; top: 50%; background: #fff; border-radius: 1px; }
+  .list .plus::before { width: 14px; height: 2.4px; margin: -1.2px 0 0 -7px; } .list .plus::after { width: 2.4px; height: 14px; margin: -7px 0 0 -1.2px; }
+  .search { margin: 14px 22px 0; height: 38px; border-radius: 12px; background: #F0F2F5; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 16.5px; color: #8696A0; }
+  .chips { display: flex; gap: 8px; margin: 12px 22px 6px; }
+  .chips span { font-size: 14.5px; font-weight: 500; color: #54656F; background: #F0F2F5; border-radius: 16px; padding: 6px 12px; }
+  .chips span.on { background: #D9FDD3; color: #15603E; }
+  .row { display: flex; align-items: center; gap: 12px; padding: 0 16px 0 22px; height: 74px; }
+  .row.sel { background: #F0F2F5; }
+  .row .av { width: 48px; height: 48px; border-radius: 50%; flex: none; }
+  .row .tx { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: center; border-bottom: 1px solid #EEF1F2; }
+  .row.sel .tx, .row.pre .tx { border-bottom-color: transparent; }
+  .row .l1 { display: flex; justify-content: space-between; align-items: baseline; }
+  .row .nm { font-size: 17.5px; font-weight: 600; }
+  .row .tm { font-size: 13px; color: #667781; }
+  .row .tm.g { color: #1DAA61; font-weight: 600; }
+  .row .l2 { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 3px; }
+  .row .pv { font-size: 15px; color: #667781; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .bd { flex: none; min-width: 20px; height: 20px; border-radius: 10px; background: #1DAA61; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+  /* right half: the chat with Waka */
+  .conv { width: 50%; height: 100%; display: flex; flex-direction: column; position: relative; }
+  .ch { height: 98px; padding: 34px 18px 0 16px; box-sizing: border-box; background: #FFFFFF; border-bottom: 1px solid #E9EDEF; display: flex; align-items: center; gap: 11px; flex: none; }
+  .ch img { width: 42px; height: 42px; border-radius: 50%; }
+  .ch .nm { font-size: 18px; font-weight: 600; line-height: 1.15; }
+  .ch .st { font-size: 13.5px; color: #667781; }
+  .ch .acts { margin-left: auto; display: flex; gap: 22px; align-items: center; }
+  .wall { flex: 1; position: relative; background: #EFEAE2; overflow: hidden; }
+  .wall svg.doodle { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .chat { position: absolute; inset: 0; padding: 16px 16px; display: flex; flex-direction: column; gap: 14px; }
+  .day { align-self: center; background: #FFFFFF; font-size: 13px; font-weight: 500; color: #54656F; padding: 4px 11px; border-radius: 8px; box-shadow: 0 1px 1px rgba(0,0,0,.08); }
+  .b { max-width: 360px; border-radius: 14px; padding: 10px 13px 22px; font-size: 19px; line-height: 1.36; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,.12); color: #111B21; }
+  .b .t { position: absolute; right: 11px; bottom: 5px; font-size: 12px; color: #667781; }
+  .b.out { align-self: flex-end; background: #D9FDD3; border-top-right-radius: 4px; }
+  .b.in { align-self: flex-start; background: #FFFFFF; border-top-left-radius: 4px; }
+  .b.out .t::after { content: " \2713\2713"; color: #53BDEB; letter-spacing: -2px; }
+  .vn { width: 360px; box-sizing: border-box; padding: 9px 11px 22px 9px; }
+  .vn .vrow { display: flex; align-items: center; gap: 9px; }
+  .vn img { width: 46px; height: 46px; border-radius: 50%; flex: none; object-fit: cover; }
+  .vn .play { width: 0; height: 0; border-left: 15px solid #54656F; border-top: 9px solid transparent; border-bottom: 9px solid transparent; margin: 0 4px 0 3px; flex: none; }
+  .vn .wave { flex: 1; height: 34px; display: flex; align-items: center; gap: 2.5px; }
+  .vn .wave i { width: 3px; border-radius: 2px; background: #8FA29A; display: block; }
+  .vn .dur { position: absolute; left: 68px; bottom: 5px; font-size: 12px; color: #667781; }
+  .vn .vt { font-size: 17px; line-height: 1.35; color: #3B4A54; margin: 7px 4px 2px; }
+  .b .fl { margin-top: 9px; display: flex; align-items: center; gap: 9px; background: #F5F6F6; border-radius: 9px; padding: 9px 11px; font-size: 16px; font-weight: 500; }
+  .b .fl img { width: 22px; height: 22px; }
+  .b .fl span { margin-left: auto; font-size: 13px; color: #667781; font-weight: 400; }
+  .inp { height: 62px; background: #F6F6F6; display: flex; align-items: center; padding: 0 14px 6px; gap: 11px; flex: none; box-sizing: border-box; }
+  .inp .fld { flex: 1; height: 38px; border-radius: 19px; background: #fff; border: 1px solid #E1E1E1; display: flex; align-items: center; padding: 0 15px; font-size: 16px; color: #8696A0; }
+  .inp .mic { width: 38px; height: 38px; border-radius: 50%; background: #1DAA61; display: flex; align-items: center; justify-content: center; flex: none; }
+  .homebar { position: absolute; left: 75%; bottom: 7px; width: 120px; height: 5px; margin-left: -60px; border-radius: 3px; background: #111B21; z-index: 7; }
+</style>
+</head>
+<body>
+<div id="root" class="ow" data-composition-id="main" data-start="0" data-duration="1.6" data-width="1920" data-height="1080" data-fps="60">
+  <h1 class="head ow-h" id="hd">Ask Waka<br />on <span class="wa"><img src="assets/logos/whatsapp-site.svg" alt="WhatsApp" /></span>.</h1>
+  <div class="foot ow-t" id="ft">AI chat on WhatsApp works for numbers from Brazil, Türkiye, the EU and the EEA.</div>
+  <div class="lock ow-lockup" id="lk"><img class="ow-face" src="assets/brand/waka-mark.svg" />OpenWaka</div>
+
+  <div id="duo">
+    <div id="bez"><div id="scr" class="ow-t">
+      <div class="sb"><span>9:41</span><span class="ic">
+        <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#111B21"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#111B21"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#111B21"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#111B21"/></svg>
+        <svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 11.5 L5.6 8.3 A4.2 4.2 0 0 1 11.4 8.3 Z" fill="#111B21"/><path d="M3.4 6.1 A7.4 7.4 0 0 1 13.6 6.1" fill="none" stroke="#111B21" stroke-width="1.8" stroke-linecap="round"/><path d="M1.1 3.6 A10.6 10.6 0 0 1 15.9 3.6" fill="none" stroke="#111B21" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="bat"><i></i></span></span></div>
+
+      <div class="list">
+        <div class="top"><h3>Chats</h3><div class="tic">
+          <svg width="26" height="22" viewBox="0 0 26 22"><rect x="1.5" y="5" width="23" height="15.5" rx="4" fill="none" stroke="#111B21" stroke-width="1.8"/><path d="M8.5 5 L10.5 1.8 H15.5 L17.5 5" fill="none" stroke="#111B21" stroke-width="1.8" stroke-linejoin="round"/><circle cx="13" cy="12.6" r="4.3" fill="none" stroke="#111B21" stroke-width="1.8"/></svg>
+          <span class="plus"></span></div></div>
+        <div class="search"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="6.8" cy="6.8" r="5.3" fill="none" stroke="#8696A0" stroke-width="1.8"/><path d="M10.8 10.8 L14.6 14.6" stroke="#8696A0" stroke-width="1.8" stroke-linecap="round"/></svg>Search</div>
+        <div class="chips"><span class="on">All</span><span>Unread</span><span>Favourites</span><span>Groups</span></div>
+        <div class="row sel" id="r1"><img class="av" src="assets/brand/waka-mark.svg" /><div class="tx"><div class="l1"><span class="nm">Waka</span><span class="tm">9:42 AM</span></div><div class="l2"><span class="pv">Rival Shoes has 14 active ads. Nine went live this week.</span></div></div></div>
+        <div class="row pre"><svg class="av" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#DFE5E7"/><circle cx="24" cy="19" r="8" fill="#fff"/><path d="M9 40 C11 31 17 28 24 28 C31 28 37 31 39 40 Z" fill="#fff"/></svg><div class="tx"><div class="l1"><span class="nm">Bloom Shoes team</span><span class="tm g">9:15 AM</span></div><div class="l2"><span class="pv">Marta: The window display is done.</span><span class="bd">2</span></div></div></div>
+        <div class="row"><svg class="av" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#DFE5E7"/><circle cx="24" cy="19" r="8" fill="#fff"/><path d="M9 40 C11 31 17 28 24 28 C31 28 37 31 39 40 Z" fill="#fff"/></svg><div class="tx"><div class="l1"><span class="nm">Sole Supply</span><span class="tm">Yesterday</span></div><div class="l2"><span class="pv">Sizes 38 to 41 are back in stock.</span></div></div></div>
+        <div class="row"><svg class="av" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#DFE5E7"/><circle cx="24" cy="19" r="8" fill="#fff"/><path d="M9 40 C11 31 17 28 24 28 C31 28 37 31 39 40 Z" fill="#fff"/></svg><div class="tx"><div class="l1"><span class="nm">Courier pickups</span><span class="tm">Monday</span></div><div class="l2"><span class="pv">Pickup moved to 3 pm on Friday.</span></div></div></div>
+        <div class="row"><svg class="av" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#DFE5E7"/><circle cx="24" cy="19" r="8" fill="#fff"/><path d="M9 40 C11 31 17 28 24 28 C31 28 37 31 39 40 Z" fill="#fff"/></svg><div class="tx"><div class="l1"><span class="nm">Ines</span><span class="tm">Sunday</span></div><div class="l2"><span class="pv">Can you send me the photos from the shoot?</span></div></div></div>
+        <div class="row"><svg class="av" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#DFE5E7"/><circle cx="24" cy="19" r="8" fill="#fff"/><path d="M9 40 C11 31 17 28 24 28 C31 28 37 31 39 40 Z" fill="#fff"/></svg><div class="tx"><div class="l1"><span class="nm">Tomás</span><span class="tm">Saturday</span></div><div class="l2"><span class="pv">See you at the shoe fair.</span></div></div></div>
+      </div>
+
+      <div class="conv">
+        <div class="ch"><img src="assets/brand/waka-mark.svg" /><div><div class="nm">Waka</div><div class="st">Bloom Shoes · Example</div></div>
+          <div class="acts">
+            <svg width="27" height="18" viewBox="0 0 27 18"><rect x="1" y="1.5" width="17" height="15" rx="4" fill="none" stroke="#111B21" stroke-width="1.8"/><path d="M18.5 7 L25.5 3 V15 L18.5 11 Z" fill="none" stroke="#111B21" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <svg width="20" height="20" viewBox="0 0 20 20"><path d="M5.2 1.5 L8.2 5.6 L6.4 8.1 C7.6 10.6 9.4 12.4 11.9 13.6 L14.4 11.8 L18.5 14.8 L17.2 17.6 C16.6 18.6 15.4 19 14.3 18.6 C8.2 16.4 3.6 11.8 1.4 5.7 C1 4.6 1.4 3.4 2.4 2.8 Z" fill="none" stroke="#111B21" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          </div></div>
+        <div class="wall">
+          <svg class="doodle" aria-hidden="true">
+            <defs>
+              <pattern id="dd" width="236" height="236" patternUnits="userSpaceOnUse">
+                <g fill="none" stroke="#7A6A55" stroke-opacity=".17" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <!-- coffee cup -->
+                  <path d="M18 36 h20 v12 a10 10 0 0 1 -10 10 a10 10 0 0 1 -10 -10 z M38 40 a5 5 0 0 1 0 10 M24 30 q3 -4 0 -8 M31 30 q3 -4 0 -8"/>
+                  <!-- paper plane -->
+                  <path d="M76 44 L110 28 L98 58 L92 47 Z M92 47 L110 28"/>
+                  <!-- sparkle -->
+                  <path d="M150 22 v14 M143 29 h14"/>
+                  <!-- star -->
+                  <path d="M196 26 l5 10 l11 1.5 l-8 7.5 l2 11 l-10 -5.5 l-10 5.5 l2 -11 l-8 -7.5 l11 -1.5 z"/>
+                  <!-- heart -->
+                  <path d="M40 112 c-12 -9 -16 -16 -10 -22 c4.5 -4.5 9.5 -2 10 2.5 c0.5 -4.5 5.5 -7 10 -2.5 c6 6 2 13 -10 22 z"/>
+                  <!-- cloud -->
+                  <path d="M98 112 h34 a9 9 0 0 0 0 -18 a13 13 0 0 0 -24 -5 a9.5 9.5 0 0 0 -10 23 z"/>
+                  <!-- music note -->
+                  <path d="M186 116 v-30 l18 -5 v27 M186 116 a5 4 0 1 1 -0.1 0 M204 108 a5 4 0 1 1 -0.1 0"/>
+                  <!-- shoe -->
+                  <path d="M14 182 h46 q3 -9 -6 -12 l-12 -3 l-7 -11 h-9 q-2 9 -12 11 z M14 182 v-8 M30 158 l4 4 M33 163 l4 3"/>
+                  <!-- gift -->
+                  <path d="M92 166 h28 v22 h-28 z M89 159 h34 v7 h-34 z M106 159 v29 M106 159 q-7 -10 -12 -3 q2 4 12 3 q7 -10 12 -3 q-2 4 -12 3"/>
+                  <!-- envelope -->
+                  <path d="M160 160 h36 v24 h-36 z M160 160 l18 13 l18 -13"/>
+                  <!-- moon -->
+                  <path d="M220 136 a12 12 0 1 0 9 19 a9.5 9.5 0 1 1 -9 -19 z"/>
+                  <!-- leaf -->
+                  <path d="M40 230 q8 -24 34 -22 q-3 24 -34 22 z M40 230 l24 -15"/>
+                  <!-- camera -->
+                  <path d="M120 214 h30 v19 h-30 z M128 214 l3 -5 h8 l3 5 M135 223.5 m-5 0 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0"/>
+                  <!-- sun -->
+                  <path d="M206 222 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M206 208 v-4 M206 236 v4 M192 222 h-4 M220 222 h4 M196 212 l-3 -3 M216 212 l3 -3"/>
+                  <!-- dots -->
+                  <path d="M64 76 h0.1 M152 70 h0.1 M166 132 h0.1 M78 140 h0.1 M228 82 h0.1 M10 128 h0.1" stroke-width="3.2"/>
+                </g>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#dd)"/>
+          </svg>
+          <div class="chat">
+            <div class="day">Today</div>
+            <div class="b out vn" id="b1">
+              <div class="vrow"><img src="assets/people/leo.png" /><span class="play"></span><div class="wave" id="wv"></div></div>
+              <div class="vt">What ads is Rival Shoes running right now?</div>
+              <span class="dur">0:06</span><span class="t">9:41 AM</span>
+            </div>
+            <div class="b in" id="b2">Rival Shoes has 14 active ads. Nine went live this week, and most offer 30% off.<div class="fl"><img src="assets/logos/google-sheets.svg" />Rival Shoes ads.xlsx<span>18 KB</span></div><span class="t">9:42 AM</span></div>
+          </div>
+        </div>
+        <div class="inp">
+          <svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 3 v16 M3 11 h16" stroke="#111B21" stroke-width="2" stroke-linecap="round"/></svg>
+          <div class="fld">Message</div>
+          <span class="mic"><svg width="14" height="20" viewBox="0 0 14 20"><rect x="3.5" y="1" width="7" height="11.5" rx="3.5" fill="#fff"/><path d="M1 9.5 a6 6 0 0 0 12 0 M7 15.5 v3.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        </div>
+      </div>
+
+      <div class="crease"></div>
+      <div class="homebar"></div>
+    </div></div>
+  </div>
+</div>
+<script>
+  // seeded, deterministic waveform (no Math.random)
+  const wv = document.getElementById("wv"); let s = 7;
+  for (let i = 0; i < 24; i++) { s = (s * 16807) % 2147483647; const h = 6 + (s % 1000) / 1000 * 22; const e = document.createElement("i"); e.style.height = h.toFixed(1) + "px"; wv.appendChild(e); }
+  const tl = gsap.timeline({ paused: true });
+  tl.from("#hd", { y: 30, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.05)
+    .from("#duo", { y: 80, opacity: 0, duration: 0.5, ease: "power3.out" }, 0.15)
+    .from("#b1", { y: 14, opacity: 0, duration: 0.3, ease: "power3.out" }, 0.55)
+    .from("#b2", { y: 14, opacity: 0, duration: 0.3, ease: "power3.out" }, 0.74)
+    .from("#ft, #lk", { opacity: 0, duration: 0.3, ease: "power2.out" }, 0.8);
+  tl.set({}, {}, 1.6);
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

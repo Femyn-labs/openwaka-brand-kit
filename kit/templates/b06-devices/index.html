@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1920, height=1080" />
+<title>OpenWaka kit: devices</title>
+<script src="assets/lib/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/openwaka-tokens.css" /><link rel="stylesheet" href="assets/openwaka.css" />
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #F5F6FA; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #F5F6FA; }
+  #hd { position: absolute; left: 120px; top: 92px; font-size: 80px; }
+  .tile { position: absolute; width: 540px; height: 350px; border-radius: 28px; background: #FFFFFF; box-shadow: var(--ow-shadow-soft); overflow: hidden; }
+  .tile .lab { position: absolute; left: 32px; bottom: 26px; font-size: 21px; font-weight: 500; color: var(--ow-color-ink-500); }
+  .tile .lab b { color: var(--ow-color-brand-waka); font-family: var(--ow-font-family-mono); font-weight: 500; margin-right: 10px; }
+  #t1 { left: 120px; top: 250px; } #t2 { left: 690px; top: 250px; } #t3 { left: 1260px; top: 250px; }
+  #t4 { left: 120px; top: 630px; } #t5 { left: 690px; top: 630px; } #t6 { left: 1260px; top: 630px; }
+  #t1 .ow-h { position: absolute; left: 36px; top: 70px; width: 470px; font-size: 58px; }
+  .msg { position: absolute; left: 32px; top: 64px; width: 476px; display: flex; gap: 16px; }
+  .msg img { width: 52px; height: 52px; border-radius: 12px; }
+  .msg .who { font-weight: 700; font-size: 22px; } .msg .who span { font-weight: 400; color: var(--ow-color-ink-300); font-size: 17px; margin-left: 8px; }
+  .msg .txt { font-size: 26px; line-height: 1.38; margin-top: 4px; }
+  #t3 .ap { position: absolute; left: 44px; top: 186px; display: flex; gap: 12px; }
+  .sbtn { height: 52px; padding: 0 22px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 21px; font-weight: 700; }
+  .sbtn.go { background: #007A5A; color: #FFF; } .sbtn.no { background: #FFF; color: #1D1C1D; box-shadow: inset 0 0 0 1.5px #D9D9DE; }
+  #t3 svg { position: absolute; left: 0; top: 0; width: 540px; height: 350px; }
+  #t3 .ow-note { position: absolute; left: 270px; top: 58px; font-size: 24px; }
+  #t4 .ow-window { position: absolute; left: 32px; top: 32px; width: 476px; height: 230px; }
+  .sheet { display: grid; grid-template-columns: 40px 1fr 92px 124px; font-size: 18px; }
+  .sheet div { height: 44px; display: flex; align-items: center; padding: 0 12px; border-bottom: 1px solid var(--ow-color-surface-line); border-right: 1px solid var(--ow-color-surface-line); }
+  .sheet .h { color: var(--ow-color-ink-500); background: #FAFAFB; font-size: 15px; }
+  .sheet .new { background: #E6F6EE; } .sheet .n { justify-content: center; color: var(--ow-color-ink-300); }
+  #t5 .row1 { position: absolute; left: 32px; top: 64px; display: flex; gap: 12px; font-size: 21px; }
+  #t5 .row2 { position: absolute; left: 32px; top: 150px; display: flex; gap: 14px; font-size: 21px; }
+  #t5 .ow-chip img { height: 20px; }
+  #t6 { background: var(--ow-color-brand-waka); }
+  #t6 .lab { color: rgba(255,255,255,.75); } #t6 .lab b { color: #FFFFFF; }
+  #t6 .face { position: absolute; left: 225px; top: 100px; width: 90px; height: 90px; }
+  #t6 .ow-rings { left: 270px; top: 145px; margin: 0; transform: translate(-50%, -50%); border-color: rgba(255,255,255,.3); }
+</style>
+</head>
+<body>
+<div id="root" class="ow" data-composition-id="main" data-start="0" data-duration="1.7" data-width="1920" data-height="1080" data-fps="60">
+  <h1 class="ow-h" id="hd">Six devices. <span class="ow-k">All ours.</span></h1>
+  <div class="tile" id="t1"><h2 class="ow-h">Waka posts <span class="ow-k">every Monday.</span></h2><div class="lab"><b>01</b>Key words in Waka blue, a full stop</div></div>
+  <div class="tile" id="t2"><div class="msg"><img src="assets/brand/waka-mark.svg" /><div><div class="who ow-t">Waka<span>9:31 AM</span></div><div class="txt ow-t">Two products have <span class="ow-hl">less than a week</span> of stock left.</div></div></div><div class="lab"><b>02</b>The blue highlight on the one fact</div></div>
+  <div class="tile" id="t3">
+    <svg viewBox="0 0 540 350"><path class="ow-dash" d="M300 104 C 300 150, 160 140, 110 182" /><circle class="ow-dot" cx="110" cy="182" r="6" /></svg>
+    <div class="ow-note"><img class="ow-face" src="assets/brand/waka-avatar-white.svg" />Your OK first</div>
+    <div class="ap ow-t"><span class="sbtn go">Approve</span><span class="sbtn no">Deny</span></div>
+    <div class="lab"><b>03</b>The Waka note on a dashed line</div>
+  </div>
+  <div class="tile" id="t4">
+    <div class="ow-window"><div class="ow-window-bar"><i></i><i></i><i></i></div>
+      <div class="sheet ow-t">
+        <div class="h n"></div><div class="h">Ad</div><div class="h">Format</div><div class="h">Live since</div>
+        <div class="n">2</div><div>Free shipping</div><div>Carousel</div><div>Oct 2</div>
+        <div class="n new">3</div><div class="new">30% Black Friday</div><div class="new">Video</div><div class="new" style="color:#1029D6;font-weight:600">This week</div>
+      </div>
+    </div>
+    <div class="lab"><b>04</b>Real apps, rebuilt on white</div>
+  </div>
+  <div class="tile" id="t5">
+    <div class="row1 ow-t"><span class="ow-chip"><img src="assets/logos/slack.svg" />#store-ops</span><span class="ow-chip is-done">Sent to Ana</span><span class="ow-chip is-blue">Every Monday</span></div>
+    <div class="row2"><span class="ow-btn is-blue">Start free</span><span class="ow-btn is-ink">Open source</span><span class="ow-btn is-ghost">Docs</span></div>
+    <div class="lab"><b>05</b>Chips and buttons, pill shaped</div>
+  </div>
+  <div class="tile" id="t6">
+    <div class="ow-rings" style="width:170px;height:170px"></div>
+    <div class="ow-rings" style="width:250px;height:250px;opacity:.7"></div>
+    <div class="ow-rings" style="width:330px;height:330px;opacity:.4"></div>
+    <img class="face" src="assets/brand/waka-avatar-white.svg" />
+    <div class="lab"><b>06</b>The face with rings, to close</div>
+  </div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.from("#hd", { y: 40, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.05)
+    .from(".tile", { y: 50, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.06 }, 0.15)
+    .from("#t2 .ow-hl", { scaleX: 0, transformOrigin: "0 50%", duration: 0.3, ease: "power3.out" }, 0.75)
+    .from("#t3 .ow-dash", { strokeDashoffset: 120, opacity: 0, duration: 0.4, ease: "power2.out" }, 0.8)
+    .from("#t3 .ow-note", { scale: 0.7, opacity: 0, duration: 0.35, ease: "back.out(1.6)" }, 0.7)
+    .from("#t6 .ow-rings", { scale: 0.5, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.07 }, 0.6);
+  tl.set({}, {}, 1.7);
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

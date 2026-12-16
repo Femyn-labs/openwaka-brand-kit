@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1920, height=1080" />
+<title>OpenWaka kit: lower third</title>
+<script src="assets/lib/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/openwaka-tokens.css" /><link rel="stylesheet" href="assets/openwaka.css" />
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #fff; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #fff url('v3-frame.jpg') center / cover no-repeat; }
+  #lt { position: absolute; left: 96px; bottom: 96px; height: 148px; border-radius: 18px; background: #FFFFFF; box-shadow: 0 2px 4px rgba(0,0,0,.2), 0 24px 60px rgba(0,0,0,.4); display: flex; align-items: center; gap: 24px; padding: 0 56px 0 44px; overflow: hidden; }
+  #lt .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: var(--ow-color-brand-waka); transform-origin: 50% 100%; }
+  #lt .face { width: 72px; height: 72px; }
+  #nm { font-size: 46px; line-height: 50px; }
+  #rl { font-size: 26px; line-height: 32px; color: var(--ow-color-ink-500); font-weight: 500; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div id="root" class="ow" data-composition-id="main" data-start="0" data-duration="1.4" data-width="1920" data-height="1080" data-fps="60" data-capture="1.0">
+  <div id="lt">
+    <div class="bar" id="bar"></div>
+    <img class="face ow-face" id="fc" src="assets/brand/waka-mark.svg" />
+    <div id="tx"><div id="nm" class="ow-h">Waka</div><div id="rl" class="ow-t">Your team's AI coworker</div></div>
+  </div>
+</div>
+<script>
+  var tl = gsap.timeline({ paused: true });
+  tl.fromTo("#lt", { clipPath: "inset(0 100% 0 0 round 18px)", x: -30, opacity: 0 }, { clipPath: "inset(0 0% 0 0 round 18px)", x: 0, opacity: 1, duration: 0.45, ease: "power3.out", immediateRender: false }, 0.1);
+  tl.fromTo("#bar", { scaleY: 0 }, { scaleY: 1, duration: 0.4, ease: "power2.inOut", immediateRender: false }, 0.15);
+  tl.fromTo("#fc", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(1.6)", immediateRender: false }, 0.3);
+  tl.fromTo("#nm", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, 0.36);
+  tl.fromTo("#rl", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, 0.44);
+  tl.set({}, {}, 1.4);
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1350" />
+<title>OpenWaka kit: carousel step slide</title>
+<script src="assets/lib/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/openwaka-tokens.css" /><link rel="stylesheet" href="assets/openwaka.css" />
+<style>
+  html, body { margin: 0; width: 1080px; height: 1350px; overflow: hidden; background: #FFFFFF; }
+  #root { position: relative; width: 1080px; height: 1350px; overflow: hidden; }
+  .n { position: absolute; left: 80px; top: 96px; font-size: 220px; color: var(--ow-color-brand-waka); }
+  .head { position: absolute; left: 80px; top: 340px; width: 900px; font-size: 96px; }
+  .gm { position: absolute; left: 80px; top: 742px; width: 920px; height: 400px; }
+  .gm .ow-window-bar { gap: 12px; }
+  .gm .bar-t { margin-left: 14px; font-size: 20px; font-weight: 500; color: var(--ow-color-ink-500); display: flex; align-items: center; gap: 10px; }
+  .gm .bar-t img { width: 26px; height: 20px; object-fit: contain; }
+  .gm .body { padding: 14px 40px 0; }
+  .row { display: flex; align-items: center; gap: 18px; height: 78px; border-bottom: 1px solid var(--ow-color-surface-line); font-size: 28px; }
+  .row .k { width: 118px; flex: none; color: var(--ow-color-ink-500); font-weight: 500; }
+  .row .v { font-weight: 600; letter-spacing: -0.015em; }
+  .row.subj .v { font-size: 32px; font-weight: 600; }
+  .acts { display: flex; gap: 16px; padding: 30px 0 34px; font-size: 26px; }
+  .lines { padding: 26px 0 0; }
+  .lines i { display: block; height: 14px; border-radius: 7px; background: var(--ow-color-surface-wash); margin-bottom: 20px; }
+  .note { position: absolute; left: 575px; top: 606px; font-size: 28px; }
+  #dsh { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; pointer-events: none; }
+  .page { position: absolute; left: 80px; bottom: 72px; font-size: 30px; font-weight: 500; }
+  .lock { position: absolute; right: 80px; bottom: 66px; font-size: 44px; }
+</style>
+</head>
+<body>
+<div id="root" class="ow ow-ground-white" data-composition-id="main" data-start="0" data-duration="1.4" data-width="1080" data-height="1350" data-fps="60">
+  <div class="n ow-num" id="n">02</div>
+  <h1 class="head ow-h" id="hd">Waka asks before it schedules.</h1>
+  <div class="gm ow-window" id="gm">
+    <div class="ow-window-bar"><i></i><i></i><i></i><span class="bar-t ow-t"><img src="assets/logos/slack.svg" />Slack, #reports</span></div>
+    <div class="body ow-t">
+      <div class="row"><span class="k">Task:</span><span class="v">Post last week's store report</span></div>
+      <div class="row"><span class="k">When:</span><span class="v">Every Monday, 9:00 AM</span></div>
+      <div class="row subj"><span class="k">Where:</span><span class="v">This thread</span></div>
+      <div class="acts"><span class="ow-btn is-blue">Approve</span><span class="ow-btn is-ghost">Deny</span></div>
+    </div>
+  </div>
+  <div class="note ow-note" id="nt"><img class="ow-face" src="assets/brand/waka-avatar-white.svg" />Only Leo can say yes</div>
+  <div class="page ow-foot" id="pg" style="color:#3A3A40">2/5</div>
+  <div class="lock ow-lockup" id="lk"><img class="ow-face" src="assets/brand/waka-mark.svg" />OpenWaka</div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.from("#n", { y: 30, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.05)
+    .from("#hd", { y: 30, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.12)
+    .from("#gm", { y: 90, opacity: 0, duration: 0.5, ease: "power3.out" }, 0.25)
+    .from("#dp, #dd", { opacity: 0, duration: 0.3, ease: "power2.out" }, 0.6)
+    .from("#nt", { scale: 0.7, opacity: 0, duration: 0.4, ease: "back.out(1.6)", transformOrigin: "left center" }, 0.6)
+    .from("#pg, #lk", { opacity: 0, duration: 0.3, ease: "power2.out" }, 0.7);
+  tl.set({}, {}, 1.2);
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1440, height=2600" />
+<title>OpenWaka kit: article page</title>
+<script src="assets/lib/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/openwaka-tokens.css" /><link rel="stylesheet" href="assets/openwaka.css" />
+<style>
+  html, body { height: 2600px; }
+  #root { height: 2600px; }
+
+  html, body { margin: 0; width: 1440px; overflow: hidden; background: #FFFFFF; }
+  #root { position: relative; width: 1440px; overflow: hidden; display: flex; flex-direction: column; background: #fff; }
+  a { color: inherit; text-decoration: none; }
+  .nav { height: 80px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 80px; background: #fff; border-bottom: 1px solid var(--ow-color-surface-line); position: relative; z-index: 5; }
+  .nav .l { display: flex; align-items: center; gap: 48px; }
+  .nav .ow-lockup { font-size: 28px; }
+  .nav .links { display: flex; gap: 32px; font-size: 15px; font-weight: 500; color: var(--ow-color-ink-700); }
+  .nav .r { display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 500; color: var(--ow-color-ink-700); }
+  .nav .ow-btn { font-size: 15px; height: 42px; padding: 0 22px; color: #fff; }
+  .chipx { display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: 999px; background: var(--ow-color-blue-50); color: var(--ow-color-brand-waka); font-size: 13px; font-weight: 600; letter-spacing: -0.005em; }
+  .foot-strip { margin-top: auto; flex: none; height: 200px; background: var(--ow-color-surface-wash); padding: 56px 80px 0; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 48px; }
+  .foot-strip .ow-lockup { font-size: 28px; }
+  .foot-strip p { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--ow-color-ink-500); max-width: 280px; }
+  .foot-strip h5 { margin: 0 0 14px; font-size: 13px; font-weight: 600; color: var(--ow-color-ink-900); }
+  .foot-strip li { list-style: none; font-size: 14px; color: var(--ow-color-ink-500); margin-bottom: 9px; }
+  .foot-strip ul { margin: 0; padding: 0; }
+
+  .band { position: relative; height: 400px; flex: none; margin-bottom: 56px; }
+  .band .curve { position: absolute; left: -240px; width: 1920px; top: 0; height: 400px; border-radius: 0 0 50% 50% / 0 0 130px 130px; }
+  .band .in { position: absolute; left: 0; right: 0; top: 0; height: 330px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-top: 6px; }
+  .band .ow-h { font-size: 72px; max-width: 980px; }
+  .by { margin-top: 26px; display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 500; color: var(--ow-color-ink-900); }
+  .by img { width: 30px; height: 30px; }
+  .by .d { width: 4px; height: 4px; border-radius: 50%; background: rgba(10,10,10,.45); }
+  .crumb { margin-bottom: 22px; display: flex; gap: 10px; align-items: center; }
+  .crumb .chipx { background: #fff; }
+  .cols { display: grid; grid-template-columns: 220px 660px 288px; gap: 56px; padding: 0 80px; align-items: start; }
+  .toc { padding-top: 6px; }
+  .toc h6 { margin: 0 0 14px; font-size: 13px; font-weight: 600; color: var(--ow-color-ink-500); letter-spacing: 0.01em; }
+  .toc a { display: block; padding: 9px 14px; border-radius: 999px; font-size: 15px; font-weight: 500; color: var(--ow-color-ink-500); margin-bottom: 4px; }
+  .toc a.on { background: var(--ow-color-blue-50); color: var(--ow-color-brand-waka); font-weight: 600; }
+  .body p { margin: 0 0 24px; font-size: 17px; line-height: 1.6; color: var(--ow-color-ink-700); letter-spacing: -0.011em; }
+  .body p.lead { font-size: 20px; line-height: 1.55; color: var(--ow-color-ink-900); margin-bottom: 24px; }
+  .body h2 { margin: 48px 0 18px; font-size: 52px; line-height: 1.06; }
+  .body b { color: var(--ow-color-ink-900); font-weight: 600; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 28px 0 8px; border: 1px solid var(--ow-color-surface-line); border-radius: 18px; overflow: hidden; font-size: 16px; }
+  th { text-align: left; background: var(--ow-color-surface-wash); padding: 14px 22px; font-size: 13px; font-weight: 600; color: var(--ow-color-ink-500); }
+  td { padding: 15px 22px; border-top: 1px solid var(--ow-color-surface-line); color: var(--ow-color-ink-900); }
+  td:first-child { font-weight: 500; }
+  td.y { font-weight: 600; color: var(--ow-color-brand-waka); }
+  td.n { color: var(--ow-color-ink-500); }
+  .banner { position: relative; margin: 40px 0 8px; border-radius: 28px; padding: 40px 40px 36px; overflow: hidden; }
+  .banner .ow-h { font-size: 38px; max-width: 520px; position: relative; }
+  .banner .row { position: relative; margin-top: 28px; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+  .banner .ow-rings { right: -90px; top: -90px; width: 300px; height: 300px; }
+  .banner .ow-rings.b { right: -150px; top: -150px; width: 420px; height: 420px; }
+  .slk { width: 360px; background: #fff; color: var(--ow-color-ink-900); border-radius: 14px; padding: 14px 16px 14px; box-shadow: var(--ow-shadow-lift); display: flex; gap: 11px; }
+  .slk .av { width: 34px; height: 34px; border-radius: 8px; background: var(--ow-color-blue-50); display: flex; align-items: center; justify-content: center; flex: none; }
+  .slk .av img { width: 26px; height: 26px; }
+  .slk .nm { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+  .slk .app { font-size: 10px; font-weight: 600; padding: 1px 5px; border-radius: 4px; background: #E8E8EB; color: #3A3A40; }
+  .slk .tm { font-size: 12px; font-weight: 400; color: var(--ow-color-ink-500); }
+  .slk .tx { font-size: 14px; line-height: 1.45; margin-top: 2px; color: #1D1C1D; }
+  .slk .bt { margin-top: 10px; display: flex; gap: 8px; }
+  .slk .bt span { height: 28px; padding: 0 14px; border-radius: 7px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; }
+  .slk .ok { background: #007A5A; color: #fff; }
+  .slk .no { box-shadow: inset 0 0 0 1px #C9C9CC; color: #1D1C1D; }
+  .banner .ow-btn { height: 48px; font-size: 16px; background: #fff; color: var(--ow-color-brand-night); font-weight: 600; box-shadow: none; padding: 0 26px; position: relative; }
+  .side { position: relative; }
+  .cta { background: #fff; border-radius: 24px; border: 1px solid var(--ow-color-surface-line); box-shadow: var(--ow-shadow-soft); padding: 28px 26px 26px; }
+  .cta img.f { width: 60px; height: 60px; }
+  .cta .ow-h { font-size: 32px; margin: 18px 0 18px; }
+  .cta ul { margin: 0 0 24px; padding: 0; }
+  .cta li { list-style: none; display: flex; gap: 11px; font-size: 15px; line-height: 1.45; color: var(--ow-color-ink-700); margin-bottom: 13px; }
+  .tick { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--ow-color-blue-50); margin-top: 1px; display: flex; align-items: center; justify-content: center; }
+  .tick svg { width: 11px; height: 11px; }
+  .cta .ow-btn { width: 100%; font-size: 16px; height: 48px; }
+</style>
+</head>
+<body>
+<div id="root" class="ow" data-composition-id="main" data-start="0" data-duration="1.4" data-width="1440" data-height="2600" data-fps="60">
+  <div class="nav" id="nav">
+    <div class="l"><div class="ow-lockup"><img class="ow-face" src="assets/brand/waka-mark.svg" />OpenWaka</div>
+      <div class="links ow-t"><span>Product</span><span>Solutions</span><span>Pricing</span><span>Docs</span></div></div>
+    <div class="r ow-t"><span>GitHub</span><span>Sign in</span><span class="ow-btn is-blue">Start free</span></div>
+  </div>
+  <div class="band" id="band">
+    <div class="curve ow-field-periwinkle"></div>
+    <div class="in">
+      <div class="crumb ow-t"><span class="chipx">Product</span><span class="ow-eyebrow" style="font-size:14px;color:rgba(10,10,10,.6)">Blog</span></div>
+      <h1 class="ow-h" id="ttl">How Waka asks before it sends</h1>
+      <div class="by ow-t" id="by"><img src="assets/brand/waka-mark.svg" /><span>OpenWaka team</span><i class="d"></i><span>2 min read</span><i class="d"></i><span>16 Dec 2026</span></div>
+    </div>
+  </div>
+  <div class="cols" id="cols">
+    <div class="toc ow-t" id="toc"><h6>On this page</h6>
+      <a>Overview</a><a class="on">What waits for your OK</a><a>Scheduled tasks</a><a>Where you approve</a></div>
+    <div class="body" id="body">
+      <p class="lead">Waka is one AI coworker your whole team shares. It does the work you ask for in chat, and it asks before anything hard to undo.</p>
+      <p>When Waka is about to send, post, pay or delete something, it stops and asks in the same chat. Only the person who asked can say yes. Everyday lookups just run, so nobody taps through a prompt for every search.</p>
+      <h2 class="ow-h">What waits for your OK</h2>
+      <p>Waka decides when to ask from fixed rules, so nobody can talk it out of asking. These wait for a yes:</p>
+      <table id="tbl"><tr><th>Action</th><th>Waits for your OK</th></tr>
+        <tr><td>Sending or posting</td><td class="y">Yes</td></tr><tr><td>Paying or asking for payment</td><td class="y">Yes</td></tr><tr><td>Deleting</td><td class="y">Yes</td></tr><tr><td>A new scheduled task</td><td class="y">Yes</td></tr><tr><td>Paid data over US$0.30 a request</td><td class="y">Yes</td></tr><tr><td>Everyday lookups</td><td class="n">No, they just run</td></tr></table>
+      <div class="banner ow-night" id="ban">
+        <div class="ow-rings b"></div><div class="ow-rings"></div>
+        <h3 class="ow-h">Ask Waka where your team already talks.</h3>
+        <div class="row"><div class="slk ow-t"><div class="av"><img src="assets/brand/waka-mark.svg" /></div><div><div class="nm">Waka <span class="app">APP</span> <span class="tm">9:34 AM</span></div><div class="tx">Should I send Ana the store report from the team inbox?</div><div class="bt"><span class="ok">Approve</span><span class="no">Deny</span></div></div></div>
+        <span class="ow-btn">Start free</span></div>
+      </div>
+      <h2 class="ow-h">Scheduled tasks</h2>
+      <p>Setting up a scheduled task needs an OK too. Waka saves it only after you approve. After that, each result comes back to the chat where you asked.</p>
+      <p>A scheduled run can't say yes to itself. If a run reaches a step that needs approval, it doesn't take that step.</p>
+      <h2 class="ow-h">Where you approve</h2>
+      <p>You answer in the chat you already use. In web chat and Slack, tap Approve or Deny. In WhatsApp and Telegram, tap a button or reply with its number.</p>
+      <p>If you send a new message instead, Waka drops the request and reads your message. Nothing runs until someone says yes.</p>
+      <p>That's the whole rule. Waka does the small things on its own and asks before the big ones.</p>
+    </div>
+    <div class="side"><div class="cta" id="cta"><img class="f" src="assets/brand/waka-mark.svg" /><h4 class="ow-h">Give Waka its first job.</h4>
+      <ul class="ow-t"><li><span class="tick"><svg viewBox="0 0 12 12"><path d="M2.2 6.3l2.6 2.5 5-5.6" fill="none" stroke="#1029D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Works in Slack, WhatsApp, Telegram and web chat</span></li><li><span class="tick"><svg viewBox="0 0 12 12"><path d="M2.2 6.3l2.6 2.5 5-5.6" fill="none" stroke="#1029D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>1,700+ apps</span></li><li><span class="tick"><svg viewBox="0 0 12 12"><path d="M2.2 6.3l2.6 2.5 5-5.6" fill="none" stroke="#1029D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Asks before anything hard to undo</span></li></ul>
+      <span class="ow-btn is-blue">Start free</span></div></div>
+  </div>
+  <div style="height:80px;flex:none"></div>
+  <div class="foot-strip" id="foot">
+    <div><div class="ow-lockup"><img class="ow-face" src="assets/brand/waka-mark.svg" />OpenWaka</div><p class="ow-t">Meet Waka, your AI coworker. Open source at github.com/openwaka/openwaka.</p></div>
+    <div class="ow-t"><h5>Product</h5><ul><li>Chat apps</li><li>1,700+ apps</li><li>Approvals</li></ul></div>
+    <div class="ow-t"><h5>Resources</h5><ul><li>Docs</li><li>Blog</li><li>GitHub</li></ul></div>
+    <div class="ow-t"><h5>Company</h5><ul><li>Pricing</li><li>openwaka.com</li><li>Sign in</li></ul></div>
+  </div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.from("#ttl", { y: 30, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.05)
+    .from("#by", { y: 16, opacity: 0, duration: 0.35, ease: "power3.out" }, 0.2)
+    .from("#toc, #body, #cta", { y: 24, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.06 }, 0.3);
+  tl.set({}, {}, 1.4);
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

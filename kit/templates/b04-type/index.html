@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1920, height=1080" />
+<title>OpenWaka kit: type</title>
+<script src="assets/lib/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/openwaka-tokens.css" /><link rel="stylesheet" href="assets/openwaka.css" />
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #FFFFFF; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+  #hero { position: absolute; left: 120px; top: 110px; font-size: 100px; }
+  .row { position: absolute; left: 120px; width: 1160px; display: grid; grid-template-columns: 300px 1fr; align-items: center; column-gap: 40px; }
+  .row .lab { font-size: 22px; line-height: 1.35; color: var(--ow-color-ink-500); }
+  .row .lab b { display: block; color: var(--ow-color-ink-900); font-weight: 600; font-size: 24px; margin-bottom: 4px; }
+  .hr { position: absolute; left: 120px; width: 1160px; }
+  #r1 { top: 330px; } #r2 { top: 500px; } #r3 { top: 660px; } #r4 { top: 830px; }
+  #h1 { top: 314px; } #h2 { top: 474px; } #h3 { top: 640px; } #h4 { top: 806px; }
+  .s1 { font-size: 72px; } .s2 { font-size: 58px; white-space: nowrap; }
+  .s3 { font-size: 30px; line-height: 1.45; color: var(--ow-color-ink-900); }
+  .prompt { display: inline-flex; align-items: center; gap: 14px; height: 76px; padding: 0 28px; border-radius: 999px; background: #FFFFFF; box-shadow: var(--ow-shadow-card); font-size: 30px; }
+  .prompt .at { color: var(--ow-color-brand-waka); }
+  .prompt .cur { width: 3px; height: 34px; background: var(--ow-color-brand-waka); }
+  #scale { position: absolute; left: 1400px; top: 300px; width: 420px; }
+  .sc { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--ow-color-surface-line); padding: 6px 0 10px; }
+  .sc .ow-h { color: var(--ow-color-ink-900); }
+  .sc span.n { font-size: 20px; color: var(--ow-color-ink-500); font-family: var(--ow-font-family-mono); }
+  #rule { position: absolute; left: 1400px; top: 846px; width: 420px; font-size: 22px; line-height: 1.5; color: var(--ow-color-ink-700); }
+</style>
+</head>
+<body>
+<div id="root" class="ow" data-composition-id="main" data-start="0" data-duration="1.6" data-width="1920" data-height="1080" data-fps="60">
+  <h1 class="ow-h" id="hero">Mia asks Waka <span class="ow-k">in Slack.</span></h1>
+  <hr class="ow-hair hr" id="h1" />
+  <div class="row" id="r1"><div class="lab"><b>Headlines</b>Outfit 600, tracking -0.035 em, leading 1.04</div><div class="ow-h s1">Waka found <span class="ow-k">50 clinics.</span></div></div>
+  <hr class="ow-hair hr" id="h2" />
+  <div class="row" id="r2"><div class="lab"><b>Banner and wordmark</b>Plus Jakarta Sans 800, tracking -0.04 em</div><div class="ow-banner s2">Meet Waka, your AI coworker.</div></div>
+  <hr class="ow-hair hr" id="h3" />
+  <div class="row" id="r3"><div class="lab"><b>Text and product UI</b>Inter, cv08 on, 400 to 600</div><div class="ow-t s3">I found 50 clinics. <span class="ow-hl">46 list a phone number.</span></div></div>
+  <hr class="ow-hair hr" id="h4" />
+  <div class="row" id="r4"><div class="lab"><b>Prompts and URLs</b>Geist Mono 500</div><div><span class="prompt ow-mono"><span class="at">@Waka</span> find 50 dental clinics in Campinas<span class="cur"></span></span></div></div>
+  <div id="scale">
+    <div class="sc"><span class="ow-h" style="font-size:120px;line-height:1">50</span><span class="n">240 mega</span></div>
+    <div class="sc"><span class="ow-h" style="font-size:96px;line-height:1.05">Aa</span><span class="n">172 xl · 128 l</span></div>
+    <div class="sc"><span class="ow-h" style="font-size:64px;line-height:1.1">Aa</span><span class="n">96 m · 64 s</span></div>
+    <div class="sc"><span class="ow-h" style="font-size:44px;line-height:1.2">Aa</span><span class="n">44 xs</span></div>
+    <div class="sc"><span class="ow-t" style="font-size:28px;line-height:1.4">Aa</span><span class="n">34 · 28 · 23 ui</span></div>
+  </div>
+  <p id="rule" class="ow-t">One sentence, one size. The key words in Waka blue. A full stop at the end. Emphasis by weight or colour, never italics. Sizes for the 1920 canvas; web sizes are in the tokens.</p>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.from("#hero", { y: 50, opacity: 0, duration: 0.5, ease: "power3.out" }, 0.05)
+    .from(".hr", { scaleX: 0, transformOrigin: "0 50%", duration: 0.5, ease: "power3.out", stagger: 0.06 }, 0.25)
+    .from(".row", { y: 24, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.07 }, 0.3)
+    .from(".sc", { x: 30, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.05 }, 0.35)
+    .from("#rule", { opacity: 0, duration: 0.3, ease: "power2.out" }, 0.8);
+  tl.set({}, {}, 1.6);
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

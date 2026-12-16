@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1440, height=1760" />
+<title>OpenWaka kit: blog index</title>
+<script src="assets/lib/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/openwaka-tokens.css" /><link rel="stylesheet" href="assets/openwaka.css" />
+<style>
+  html, body { height: 1760px; }
+  #root { height: 1760px; }
+
+  html, body { margin: 0; width: 1440px; overflow: hidden; background: #FFFFFF; }
+  #root { position: relative; width: 1440px; overflow: hidden; display: flex; flex-direction: column; background: #fff; }
+  a { color: inherit; text-decoration: none; }
+  .nav { height: 80px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 80px; background: #fff; border-bottom: 1px solid var(--ow-color-surface-line); position: relative; z-index: 5; }
+  .nav .l { display: flex; align-items: center; gap: 48px; }
+  .nav .ow-lockup { font-size: 28px; }
+  .nav .links { display: flex; gap: 32px; font-size: 15px; font-weight: 500; color: var(--ow-color-ink-700); }
+  .nav .r { display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 500; color: var(--ow-color-ink-700); }
+  .nav .ow-btn { font-size: 15px; height: 42px; padding: 0 22px; color: #fff; }
+  .chipx { display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: 999px; background: var(--ow-color-blue-50); color: var(--ow-color-brand-waka); font-size: 13px; font-weight: 600; letter-spacing: -0.005em; }
+  .foot-strip { margin-top: auto; flex: none; height: 200px; background: var(--ow-color-surface-wash); padding: 56px 80px 0; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 48px; }
+  .foot-strip .ow-lockup { font-size: 28px; }
+  .foot-strip p { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--ow-color-ink-500); max-width: 280px; }
+  .foot-strip h5 { margin: 0 0 14px; font-size: 13px; font-weight: 600; color: var(--ow-color-ink-900); }
+  .foot-strip li { list-style: none; font-size: 14px; color: var(--ow-color-ink-500); margin-bottom: 9px; }
+  .foot-strip ul { margin: 0; padding: 0; }
+
+  .head { padding: 88px 80px 0; flex: none; }
+  .head h1 { font-size: 112px; line-height: 1; }
+  .head p { margin: 20px 0 0; font-size: 22px; color: var(--ow-color-ink-500); letter-spacing: -0.011em; }
+  .feat { position: relative; margin: 56px 80px 0; height: 470px; border-radius: 32px; overflow: hidden; flex: none; }
+  .feat .txt { position: absolute; left: 64px; top: 0; bottom: 0; width: 640px; display: flex; flex-direction: column; justify-content: center; }
+  .feat .chipx { background: rgba(255,255,255,.14); color: #fff; align-self: flex-start; margin-bottom: 24px; }
+  .feat .ow-h { font-size: 64px; }
+  .feat .by { margin-top: 28px; display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 500; color: rgba(255,255,255,.82); }
+  .feat .by img { width: 30px; height: 30px; }
+  .feat .by .d { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,.5); }
+  .feat .ball { position: absolute; right: 56px; top: 61px; width: 348px; height: 348px; }
+  .feat .ow-rings { right: -40px; top: -40px; width: 460px; height: 460px; }
+  .feat .ow-rings.b { right: -110px; top: -110px; width: 600px; height: 600px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 0 80px; margin-top: 56px; flex: none; }
+  .card { background: #fff; border-radius: 24px; border: 1px solid var(--ow-color-surface-line); padding: 32px 32px 28px; height: 270px; display: flex; flex-direction: column; box-shadow: var(--ow-shadow-soft); }
+  .card .top { display: flex; }
+  .card h3 { margin: 22px 0 0; font-family: var(--ow-font-family-display); font-weight: 600; font-size: 26px; line-height: 1.14; letter-spacing: -0.03em; }
+  .card p { margin: 12px 0 0; font-size: 15px; line-height: 1.5; color: var(--ow-color-ink-500); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .card .meta { margin-top: auto; font-size: 14px; color: var(--ow-color-ink-500); }
+  .gap { flex: none; height: 80px; }
+</style>
+</head>
+<body>
+<div id="root" class="ow" data-composition-id="main" data-start="0" data-duration="1.4" data-width="1440" data-height="1760" data-fps="60">
+  <div class="nav" id="nav">
+    <div class="l"><div class="ow-lockup"><img class="ow-face" src="assets/brand/waka-mark.svg" />OpenWaka</div>
+      <div class="links ow-t"><span>Product</span><span>Solutions</span><span>Pricing</span><span>Docs</span></div></div>
+    <div class="r ow-t"><span>GitHub</span><span>Sign in</span><span class="ow-btn is-blue">Start free</span></div>
+  </div>
+  <div class="head" id="head"><h1 class="ow-h">Blog</h1><p class="ow-t">How Waka works, and how teams use it.</p></div>
+  <div class="feat ow-night" id="feat"><div class="ow-rings b"></div><div class="ow-rings"></div>
+    <div class="txt"><span class="chipx ow-t">Product</span><h2 class="ow-h">How Waka asks before it sends</h2>
+      <div class="by ow-t"><img src="assets/brand/waka-avatar-white.svg" /><span>OpenWaka team</span><i class="d"></i><span>2 min read</span><i class="d"></i><span>16 Dec 2026</span></div></div>
+    <img class="ball" id="ball" src="assets/brand/waka-ball.svg" /></div>
+  <div class="grid" id="grid">
+<div class="card"><div class="top"><span class="chipx">Guide</span></div><h3>Add Waka to Slack</h3><p class="ow-t">Ask in a DM, or @mention Waka in a channel. It follows the thread for 7 days.</p><div class="meta ow-t">Dec 2026 · 5 min read</div></div>
+<div class="card"><div class="top"><span class="chipx">Product</span></div><h3>What Waka remembers, and what it doesn't</h3><p class="ow-t">It keeps short facts for the team, for you and for each channel. Never a chat log.</p><div class="meta ow-t">Dec 2026 · 3 min read</div></div>
+<div class="card"><div class="top"><span class="chipx">Product</span></div><h3>Ask once, get the report every Monday</h3><p class="ow-t">Set a task in chat. Each result comes back to the same chat.</p><div class="meta ow-t">Dec 2026 · 4 min read</div></div>
+<div class="card"><div class="top"><span class="chipx">Open source</span></div><h3>Run your own Waka</h3><p class="ow-t">Read the code, change how Waka works, and deploy your copy on Vercel.</p><div class="meta ow-t">Dec 2026 · 3 min read</div></div>
+<div class="card"><div class="top"><span class="chipx">Guide</span></div><h3>Connect your first app</h3><p class="ow-t">Pick your store, email or CRM. Each app works once someone connects an account.</p><div class="meta ow-t">Dec 2026 · 5 min read</div></div>
+<div class="card"><div class="top"><span class="chipx">Guide</span></div><h3>Talk to Waka on WhatsApp</h3><p class="ow-t">Send a voice note or a photo. AI chat works for numbers from Brazil, Türkiye, the EU and the EEA.</p><div class="meta ow-t">Dec 2026 · 3 min read</div></div>
+  </div>
+  <div class="gap"></div>
+  <div class="foot-strip" id="foot">
+    <div><div class="ow-lockup"><img class="ow-face" src="assets/brand/waka-mark.svg" />OpenWaka</div><p class="ow-t">Meet Waka, your AI coworker. Open source at github.com/openwaka/openwaka.</p></div>
+    <div class="ow-t"><h5>Product</h5><ul><li>Chat apps</li><li>1,700+ apps</li><li>Approvals</li></ul></div>
+    <div class="ow-t"><h5>Resources</h5><ul><li>Docs</li><li>Blog</li><li>GitHub</li></ul></div>
+    <div class="ow-t"><h5>Company</h5><ul><li>Pricing</li><li>openwaka.com</li><li>Sign in</li></ul></div>
+  </div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.from("#head > *", { y: 28, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.06 }, 0.05)
+    .from("#feat", { y: 30, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.2)
+    .from("#ball", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, 0.35)
+    .from(".card", { y: 28, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.06 }, 0.4);
+  tl.set({}, {}, 1.4);
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

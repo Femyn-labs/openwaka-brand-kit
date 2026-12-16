@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1920, height=1080" />
+<title>OpenWaka kit: X stat card</title>
+<script src="assets/lib/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/openwaka-tokens.css" /><link rel="stylesheet" href="assets/openwaka.css" />
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #07178B; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+  .pill { position: absolute; left: 96px; top: 84px; padding: 14px 26px; border-radius: 999px; background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.18); font-size: 26px; font-weight: 500; color: rgba(255,255,255,.88); display: flex; align-items: center; gap: 12px; }
+  .pill i { width: 10px; height: 10px; border-radius: 50%; background: #2FB67C; display: block; }
+  .num { position: absolute; left: 88px; top: 270px; font-size: 270px; color: #fff; white-space: nowrap; letter-spacing: -0.02em; }
+  .sub { position: absolute; left: 96px; top: 560px; font-size: 64px; color: #fff; font-family: var(--ow-font-family-display); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
+  .sub b { color: var(--ow-color-blue-200); font-weight: 600; }
+  .glass { position: absolute; left: 1000px; top: 96px; width: 824px; height: 832px; border-radius: 32px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); padding: 40px; box-shadow: 0 30px 90px rgba(1,3,42,.35); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .cell { position: relative; height: 170px; border-radius: 24px; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 3px rgba(1,3,42,.12), 0 14px 28px rgba(1,3,42,.18); }
+  .cell img { width: 76px; height: 76px; object-fit: contain; margin-top: -8px; }
+  .conn { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; font-size: 17px; font-weight: 600; color: #1E9E67; display: flex; align-items: center; justify-content: center; gap: 7px; }
+  .conn::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #2FB67C; }
+  .foot { position: absolute; left: 96px; top: 700px; width: 760px; font-size: 24px; line-height: 1.45; }
+  .lock { position: absolute; left: 96px; bottom: 84px; font-size: 52px; color: #fff; }
+  .url { position: absolute; right: 96px; bottom: 92px; font-size: 30px; color: rgba(255,255,255,.88); font-weight: 500; }
+</style>
+</head>
+<body>
+<div id="root" class="ow ow-night" data-composition-id="main" data-start="0" data-duration="1.4" data-width="1920" data-height="1080" data-fps="60">
+  <div class="pill ow-t" id="pill"><i></i>Waka facts · 01</div>
+  <div class="num ow-num" id="num">1,700+</div>
+  <div class="sub" id="sub">apps Waka can use.</div>
+  <div class="foot ow-foot" id="foot">Connect your store, email, CRM and analytics. Each app works once someone on the team connects an account.</div>
+  <div class="glass" id="glass"><div class="grid" id="grid">
+<div class="cell"><img src="assets/logos/slack.svg" /><span class="conn">Connected</span></div>
+<div class="cell"><img src="assets/logos/whatsapp-site.svg" /></div>
+<div class="cell"><img src="assets/logos/telegram-site.svg" /><span class="conn">Connected</span></div>
+<div class="cell"><img src="assets/logos/gmail.svg" /></div>
+<div class="cell"><img src="assets/logos/google-sheets.svg" /></div>
+<div class="cell"><img src="assets/logos/google-maps.svg" /><span class="conn">Connected</span></div>
+<div class="cell"><img src="assets/logos/notion.svg" /></div>
+<div class="cell"><img src="assets/logos/hubspot.svg" /></div>
+<div class="cell"><img src="assets/logos/stripe.svg" /></div>
+<div class="cell"><img src="assets/logos/shopify.svg" /><span class="conn">Connected</span></div>
+<div class="cell"><img src="assets/logos/linear.svg" /></div>
+<div class="cell"><img src="assets/logos/google-calendar.svg" /></div>
+<div class="cell"><img src="assets/logos/google-drive.svg" /><span class="conn">Connected</span></div>
+<div class="cell"><img src="assets/logos/apps/Asana.svg" /></div>
+<div class="cell"><img src="assets/logos/apps/Airtable.svg" /><span class="conn">Connected</span></div>
+<div class="cell"><img src="assets/logos/apps/Jira.svg" /></div>
+  </div></div>
+  <div class="lock ow-lockup" id="lk"><img class="ow-face" src="assets/brand/waka-avatar-white.svg" />OpenWaka</div>
+  <div class="url ow-t" id="url">openwaka.com</div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.from("#pill", { y: 20, opacity: 0, duration: 0.3, ease: "power3.out" }, 0.05)
+    .from("#num", { y: 50, opacity: 0, duration: 0.5, ease: "power3.out" }, 0.1)
+    .from("#sub", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 0.3)
+    .from("#glass", { x: 60, opacity: 0, duration: 0.5, ease: "power3.out" }, 0.15)
+    .from(".cell", { y: 24, opacity: 0, scale: 0.92, duration: 0.3, ease: "power3.out", stagger: 0.03 }, 0.3)
+    .from("#foot, #lk, #url", { opacity: 0, duration: 0.3, ease: "power2.out", stagger: 0.06 }, 0.7);
+  tl.set({}, {}, 1.4);
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

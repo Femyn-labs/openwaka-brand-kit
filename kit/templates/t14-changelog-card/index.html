@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1920, height=1080" />
+<title>OpenWaka kit: changelog card</title>
+<script src="assets/lib/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/openwaka-tokens.css" /><link rel="stylesheet" href="assets/openwaka.css" />
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #FFFFFF; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+  #eb { position: absolute; left: 0; width: 1920px; top: 120px; text-align: center; font-size: 28px; justify-content: center; }
+  #h { position: absolute; left: 0; width: 1920px; top: 172px; text-align: center; font-size: 100px; }
+  #row { position: absolute; left: 120px; top: 400px; width: 1680px; display: flex; gap: 40px; }
+  .c { flex: 1; height: 440px; padding: 44px 44px 40px; display: flex; flex-direction: column; border: 1px solid rgba(10,10,10,.05); border-radius: 24px; }
+  .ico { height: 72px; display: flex; align-items: center; }
+  .ico img { height: 64px; width: 64px; }
+  .ico .clock { width: 64px; height: 64px; }
+  .ttl { font-size: 36px; line-height: 40px; margin-top: 28px; min-height: 80px; letter-spacing: -0.03em; }
+  .ds { font-size: 25px; line-height: 36px; color: var(--ow-color-ink-500); margin-top: 18px; }
+  .chip { margin-top: auto; align-self: flex-start; font-size: 22px; }
+  .chip img { height: 1.1em; width: 1.1em; }
+  #ft { position: absolute; left: 0; width: 1920px; top: 940px; text-align: center; font-size: 22px; }
+</style>
+</head>
+<body>
+<div id="root" class="ow ow-floor" data-composition-id="main" data-start="0" data-duration="1.8" data-width="1920" data-height="1080" data-fps="60">
+  <div id="eb" class="ow-eyebrow"><img src="assets/brand/waka-mark.svg" />Changelog &#183; 16 Dec</div>
+  <h1 id="h" class="ow-h">What's new in OpenWaka <span class="ow-k">today</span>.</h1>
+  <div id="row">
+    <div class="c ow-card">
+      <div class="ico"><img src="assets/logos/whatsapp-site.svg" /></div>
+      <div class="ttl ow-h">Link WhatsApp from the chat</div>
+      <div class="ds ow-t">A connect button now sits in web chat, so you can link WhatsApp without leaving the conversation.</div>
+      <span class="chip ow-chip is-blue ow-t"><img src="assets/logos/whatsapp-site.svg" />WhatsApp</span>
+    </div>
+    <div class="c ow-card">
+      <div class="ico"><img src="assets/brand/waka-mark.svg" /></div>
+      <div class="ttl ow-h">See what a lookup is for before you approve</div>
+      <div class="ds ow-t">Each approval card now names the site or question a paid data lookup covers.</div>
+      <span class="chip ow-chip is-blue ow-t">Approvals</span>
+    </div>
+    <div class="c ow-card">
+      <div class="ico"><svg class="clock" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="#1029D6" stroke-width="5"/><path d="M32 17 V32 L42 39" fill="none" stroke="#1029D6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="ttl ow-h">Download a task's run history</div>
+      <div class="ds ow-t">Every run of a scheduled task, exported as a CSV file you can open in any spreadsheet.</div>
+      <span class="chip ow-chip is-blue ow-t">Scheduled tasks</span>
+    </div>
+  </div>
+  <div id="ft" class="ow-foot">20 releases shipped on 16 Dec. Read them all at github.com/openwaka/openwaka/releases</div>
+</div>
+<script>
+  var tl = gsap.timeline({ paused: true });
+  tl.from("#eb", { y: 20, opacity: 0, duration: 0.3, ease: "power3.out" }, 0.05)
+    .from("#h", { y: 40, opacity: 0, duration: 0.4, ease: "power3.out" }, 0.12)
+    .from(".c", { y: 60, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.06 }, 0.3)
+    .from("#ft", { opacity: 0, duration: 0.3, ease: "power2.out" }, 0.7);
+  tl.set({}, {}, 1.8);
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

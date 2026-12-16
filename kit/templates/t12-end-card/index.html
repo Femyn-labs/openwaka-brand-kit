@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1920, height=1080" />
+<title>OpenWaka kit: end card</title>
+<script src="assets/lib/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/openwaka-tokens.css" /><link rel="stylesheet" href="assets/openwaka.css" />
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #FFFFFF; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+  .ring { position: absolute; left: 960px; top: 300px; border-radius: 50%; border: 3px solid rgba(16,41,214,.17); background: rgba(16,41,214,.045); transform: translate(-50%,-50%); }
+  #r0 { width: 340px; height: 340px; } #r1 { width: 560px; height: 560px; } #r2 { width: 800px; height: 800px; } #r3 { width: 1060px; height: 1060px; border-color: rgba(16,41,214,.10); }
+  #av { position: absolute; left: 875px; top: 215px; width: 170px; height: 170px; transform-origin: 50% 100%; }
+  #l2 { position: absolute; left: 0; width: 1920px; top: 452px; height: 150px; display: flex; justify-content: center; align-items: center; gap: .24em; font-size: 116px; line-height: 150px; white-space: nowrap; }
+  #l2 > span { display: inline-block; }
+  #l2 .ow-k { margin-right: 0; }
+  #bar { position: absolute; left: 576px; top: 636px; width: 768px; height: 92px; border-radius: 999px; background: #FFFFFF; box-shadow: var(--ow-shadow-lift); border: 1px solid rgba(10,10,10,.06); display: flex; align-items: center; padding: 0 12px 0 32px; gap: 18px; }
+  #bar svg.mag { flex: none; }
+  #url { flex: 1; font-size: 42px; line-height: 60px; white-space: nowrap; }
+  #url .ch { display: none; }
+  #caret { display: inline-block; width: 3px; height: 44px; margin-left: 3px; vertical-align: -8px; background: #0A0A0A; }
+  #go { width: 68px; height: 68px; border-radius: 50%; background: var(--ow-color-brand-waka); box-shadow: var(--ow-shadow-blue); display: flex; align-items: center; justify-content: center; flex: none; }
+  #gh { position: absolute; left: 50%; top: 782px; height: 84px; padding: 0 10px 0 26px; border-radius: 999px; background: #0A0A0A; color: #FFFFFF; display: flex; align-items: center; gap: 16px; font-size: 27px; white-space: nowrap; transform: translateX(-50%); box-shadow: 0 16px 40px rgba(10,10,10,.22); }
+  #gh img { width: 42px; height: 42px; filter: brightness(0) invert(1); }
+  #gh .os { font-weight: 700; }
+  #gh .mono { font-size: 23px; color: rgba(255,255,255,.78); }
+  #cpy { height: 64px; width: 148px; border-radius: 999px; background: #FFFFFF; color: #0A0A0A; font-size: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px; }
+</style>
+</head>
+<body>
+<div id="root" class="ow ow-floor" data-composition-id="main" data-start="0" data-duration="3.2" data-width="1920" data-height="1080" data-fps="60" data-capture="2.75">
+  <div class="ring" id="r3"></div><div class="ring" id="r2"></div><div class="ring" id="r1"></div><div class="ring" id="r0"></div>
+  <svg id="av" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#1029D6"/><circle id="eye" cx="23" cy="32" r="6.5" fill="#FFFFFF"/><path d="M35 33.5 Q41.5 25.5 48 33.5" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/></svg>
+  <div id="l2" class="ow-h"><span class="w" id="b0">Give</span><span class="w" id="b1">Waka</span><span class="w" id="b2">its</span><span class="w ow-k" id="b3">first</span><span class="w ow-k" id="b4" style="margin-left:-.02em">job.</span></div>
+  <div id="bar">
+    <svg class="mag" width="30" height="30" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#3A3A40" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="#3A3A40" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <div id="url" class="ow-mono"><span id="utx"></span><span id="caret"></span></div>
+    <div id="go"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M5 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+  <div id="gh" class="ow-t">
+    <img src="assets/logos/apps/github.svg" alt="" />
+    <span><span class="os">Open source</span></span>
+    <span class="ow-mono mono">github.com/openwaka/openwaka</span>
+    <span id="cpy"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="#0A0A0A" stroke-width="2.2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="#0A0A0A" stroke-width="2.2"/></svg>Copy</span>
+  </div>
+</div>
+<script>
+  var URL_TXT = "openwaka.com";
+  document.getElementById("utx").innerHTML = URL_TXT.split("").map(function (c) { return '<span class="ch">' + c + "</span>"; }).join("");
+  var CH = Array.prototype.slice.call(document.querySelectorAll("#utx .ch"));
+  var DROP = 0.15, BLINK = 1.0, L2 = 0.7, BAR = 1.35, TYP = 1.8, GH = 2.35;
+  var tl = gsap.timeline({ paused: true });
+  tl.set(["#av", ".w", "#bar", "#gh"], { opacity: 0 }, 0);
+  tl.set(".ring", { opacity: 0 }, 0);
+  // the face drops in and settles
+  tl.fromTo("#av", { y: -440, opacity: 1 }, { y: 0, duration: 0.42, ease: "power3.in", immediateRender: false }, DROP);
+  tl.fromTo("#av", { scaleY: 1 }, { scaleY: 0.94, duration: 0.06, ease: "power2.out", immediateRender: false }, DROP + 0.42);
+  tl.to("#av", { scaleY: 1, duration: 0.12, ease: "power2.out" }, DROP + 0.48);
+  // rings ripple out from the landing and stay as the card's ground
+  ["#r0", "#r1", "#r2", "#r3"].forEach(function (r, k) {
+    tl.fromTo(r, { scale: 0.35, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power3.out", immediateRender: false }, DROP + 0.42 + k * 0.12);
+  });
+  // only the open eye blinks
+  tl.to("#eye", { attr: { r: 0.8 }, duration: 0.07, ease: "power1.in" }, BLINK);
+  tl.to("#eye", { attr: { r: 6.5 }, duration: 0.09, ease: "power1.out" }, BLINK + 0.07);
+  // the line rises word by word
+  ["#b0", "#b1", "#b2", "#b3", "#b4"].forEach(function (s, k) {
+    var side = k % 2 ? -1 : 1;
+    tl.fromTo(s, { x: 120 * side, y: 110, rotation: 10 * side, opacity: 0 }, { x: 0, y: 0, rotation: 0, opacity: 1, duration: 0.34, ease: "power3.out", immediateRender: false }, L2 + k * 0.07);
+  });
+  // the URL bar comes up and types
+  tl.fromTo("#bar", { y: 40, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, BAR);
+  tl.set("#caret", { opacity: 1 }, BAR + 0.2);
+  CH.forEach(function (c, k) { tl.set(c, { display: "inline" }, TYP + k * 0.04); });
+  tl.fromTo("#go", { scale: 1 }, { scale: 1.12, duration: 0.1, ease: "power2.out", immediateRender: false }, TYP + 0.52);
+  tl.to("#go", { scale: 1, duration: 0.14, ease: "power2.out" }, TYP + 0.62);
+  // the GitHub pill pops
+  tl.fromTo("#gh", { opacity: 0, y: 30, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, GH);
+  tl.set("#caret", { opacity: 0 }, GH + 0.3);
+  tl.set({}, {}, 3.2);
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

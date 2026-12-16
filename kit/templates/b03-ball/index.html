@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1920, height=1080" />
+<title>OpenWaka kit: the ball</title>
+<script src="assets/lib/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/openwaka-tokens.css" /><link rel="stylesheet" href="assets/openwaka.css" />
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #FFFFFF; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+  #hd { position: absolute; left: 120px; top: 120px; font-size: 96px; width: 760px; }
+  #sub { position: absolute; left: 120px; top: 290px; width: 640px; font-size: 28px; line-height: 1.45; color: var(--ow-color-ink-700); }
+  #ball { position: absolute; left: 1060px; top: 150px; width: 620px; height: 694px; }
+  .pair { position: absolute; left: 120px; top: 640px; display: flex; gap: 64px; align-items: flex-end; }
+  .pair figure { margin: 0; text-align: left; }
+  .pair figcaption { margin-top: 18px; font-size: 21px; color: var(--ow-color-ink-500); line-height: 1.4; }
+  .pair .flat { width: 150px; height: 150px; }
+  .pair .round { width: 150px; height: 168px; }
+  .rule { position: absolute; left: 120px; right: 120px; bottom: 96px; }
+  .note { position: absolute; left: 120px; bottom: 120px; font-size: 21px; }
+  #rings { position: absolute; left: 1370px; top: 456px; }
+  #rings .ow-rings { transform: translate(-50%, -50%); }
+</style>
+</head>
+<body>
+<div id="root" class="ow ow-floor" data-composition-id="main" data-start="0" data-duration="1.7" data-width="1920" data-height="1080" data-fps="60">
+  <h1 class="ow-h" id="hd">Waka, <span class="ow-k">the ball.</span></h1>
+  <p class="ow-t" id="sub">The approved glossy ball, drawn cleaner. The face is the logo's own eye and wink, set onto a lit sphere: light from the upper left, one bounce from the floor, one soft shadow.</p>
+  <div id="rings">
+    <div class="ow-rings" style="width:760px;height:760px"></div>
+    <div class="ow-rings" style="width:980px;height:980px;opacity:.6"></div>
+  </div>
+  <img id="ball" src="assets/brand/waka-ball.svg" />
+  <div class="pair" id="pair">
+    <figure><img class="flat" src="assets/brand/waka-mark.svg" /><figcaption>The face is the logo.<br />Flat, on every surface.</figcaption></figure>
+    <figure><img class="round" src="assets/brand/waka-ball.svg" /><figcaption>The ball is Waka in a scene:<br />films, thumbnails, hero art.</figcaption></figure>
+  </div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.from("#ball", { y: -260, scaleY: 1.08, scaleX: 0.94, opacity: 0, duration: 0.5, ease: "power2.in", transformOrigin: "50% 100%" }, 0.05)
+    .to("#ball", { scaleY: 0.9, scaleX: 1.08, duration: 0.1, ease: "power2.out", transformOrigin: "50% 100%" }, 0.55)
+    .to("#ball", { scaleY: 1, scaleX: 1, duration: 0.35, ease: "back.out(2.2)", transformOrigin: "50% 100%" }, 0.65)
+    .from("#rings .ow-rings", { scale: 0.6, opacity: 0, duration: 0.6, ease: "power3.out", stagger: 0.08 }, 0.55)
+    .from("#hd", { y: 40, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.15)
+    .from("#sub", { y: 24, opacity: 0, duration: 0.4, ease: "power3.out" }, 0.3)
+    .from("#pair figure", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.06 }, 0.5);
+  tl.set({}, {}, 1.7);
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

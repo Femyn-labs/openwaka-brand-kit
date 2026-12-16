@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1080" />
+<title>OpenWaka motion: Waka working loop</title>
+<script src="assets/lib/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; width: 1080px; height: 1080px; overflow: hidden; background: #FFFFFF; }
+  #root { position: relative; width: 1080px; height: 1080px; overflow: hidden; background: #FFFFFF; }
+  #face { position: absolute; left: 360px; top: 360px; width: 360px; height: 360px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1.6" data-width="1080" data-height="1080" data-fps="60" data-capture="0.3">
+  <svg id="face" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#1029D6"/><circle id="eye" cx="23" cy="32" r="6.5" fill="#FFFFFF"/><path id="wink" d="M35 33.5 Q41.5 25.5 48 33.5" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/></svg>
+</div>
+<script>
+  var D = 1.6;
+  var tl = gsap.timeline({ paused: true });
+  // open eye blinks at 12 %, open again by 30 %
+  tl.to("#eye", { scaleY: 0.1, svgOrigin: "23 32", duration: 0.1, ease: "power2.inOut" }, 0.12 * D);
+  tl.to("#eye", { scaleY: 1, svgOrigin: "23 32", duration: 0.18 * D - 0.1, ease: "power2.inOut" }, 0.12 * D + 0.1);
+  // the wink squints from its lower middle at 58 %, relaxed by 76 %
+  tl.to("#wink", { scaleY: 0.25, svgOrigin: "41.5 33.5", duration: 0.1, ease: "power2.inOut" }, 0.58 * D);
+  tl.to("#wink", { scaleY: 1, svgOrigin: "41.5 33.5", duration: 0.18 * D - 0.1, ease: "power2.inOut" }, 0.58 * D + 0.1);
+  tl.set({}, {}, D);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

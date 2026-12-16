@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1920, height=1080" />
+<title>OpenWaka kit: the mark</title>
+<script src="assets/lib/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/openwaka-tokens.css" /><link rel="stylesheet" href="assets/openwaka.css" />
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #FFFFFF; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+  .half { position: absolute; top: 0; width: 960px; height: 1080px; }
+  #l { left: 0; } #r { left: 960px; }
+  .tag { position: absolute; left: 96px; top: 84px; font-size: 26px; }
+  #r .tag { color: rgba(255,255,255,.7); }
+  .face-big { position: absolute; left: 330px; top: 300px; width: 300px; height: 300px; }
+  .lock { position: absolute; left: 96px; bottom: 96px; font-size: 72px; }
+  #r .lock { color: #FFFFFF; bottom: 176px; font-size: 64px; }
+  #r .spec { left: 96px; right: auto; bottom: 96px; text-align: left; }
+  .spec { position: absolute; right: 96px; bottom: 110px; text-align: right; font-size: 21px; line-height: 1.5; }
+  #r .spec { color: rgba(255,255,255,.7); }
+  .clear { position: absolute; left: 255px; top: 225px; width: 450px; height: 450px; border: 2px dashed rgba(16,41,214,.35); border-radius: 8px; }
+  .sizes { position: absolute; left: 96px; top: 700px; display: flex; align-items: flex-end; gap: 28px; }
+  .sizes span { font-size: 18px; color: var(--ow-color-ink-500); display: block; margin-top: 10px; text-align: center; }
+</style>
+</head>
+<body>
+<div id="root" class="ow" data-composition-id="main" data-start="0" data-duration="1.6" data-width="1920" data-height="1080" data-fps="60">
+  <div class="half ow-ground-white" id="l">
+    <div class="tag ow-eyebrow">The face, on white</div>
+    <div class="clear" id="clr"></div>
+    <img class="face-big ow-face" id="f1" src="assets/brand/waka-mark.svg" />
+    <div class="sizes" id="sz">
+      <div><img src="assets/brand/waka-mark.svg" width="64" height="64" /><span>64</span></div>
+      <div><img src="assets/brand/waka-mark.svg" width="40" height="40" /><span>40</span></div>
+      <div><img src="assets/brand/waka-mark.svg" width="24" height="24" /><span>24 min</span></div>
+    </div>
+    <div class="spec ow-foot">Clear space: a quarter of the face on every side.<br />Smallest: 24 px. Never redrawn, recoloured or tilted.</div>
+  </div>
+  <div class="half ow-field-blue" id="r">
+    <div class="tag ow-eyebrow">The face, on Waka blue</div>
+    <img class="face-big ow-face" id="f2" src="assets/brand/waka-avatar-white.svg" />
+    <div class="lock ow-lockup" id="lk"><img class="ow-face" src="assets/brand/waka-avatar-white.svg" />OpenWaka</div>
+    <div class="spec ow-foot">The wordmark: OpenWaka in Plus Jakarta Sans 800, no tracking.<br />The face is 1.69x the cap height, centred on the capitals.</div>
+  </div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.from("#f1, #f2", { scale: 0.6, opacity: 0, duration: 0.5, ease: "back.out(1.7)", stagger: 0.08 }, 0.1)
+    .from("#clr", { opacity: 0, duration: 0.3, ease: "power2.out" }, 0.45)
+    .from("#sz > div", { y: 24, opacity: 0, duration: 0.3, ease: "power3.out", stagger: 0.06 }, 0.5)
+    .from("#lk", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 0.55)
+    .from(".spec", { opacity: 0, duration: 0.3, ease: "power2.out" }, 0.8);
+  tl.set({}, {}, 1.6);
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
