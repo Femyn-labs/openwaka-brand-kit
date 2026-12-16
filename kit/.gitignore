@@ -1,0 +1,5 @@
+templates/*/assets/
+templates/*/.hyperframes/
+templates/*/.snap/
+out/
+__pycache__/

@@ -1,0 +1,75 @@
+/* OpenWaka brand kit: the shared look. Every template links this file after openwaka-tokens.css.
+   The devices are OpenWaka's own, measured from the V3 film (15 Dec): the blue key words, the blue
+   highlight, the Waka note on a dashed line, app windows on white with soft shadows, flat colour fields,
+   the face with rings. No italics anywhere. */
+
+@font-face { font-family: "OW Outfit"; src: url("fonts/Outfit-OW-var.woff") format("woff"); font-weight: 100 900; font-style: normal; }
+@font-face { font-family: "OW Jakarta"; src: url("fonts/PlusJakartaSans-OW-var.woff") format("woff"); font-weight: 200 800; font-style: normal; }
+@font-face { font-family: "OW Inter"; src: url("fonts/InterSerifI.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
+@font-face { font-family: "OW Mono"; src: url("fonts/geistmono-500.woff2") format("woff2"); font-weight: 500; font-style: normal; }
+@font-face { font-family: "OW Mono"; src: url("fonts/geistmono-400.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+
+.ow, .ow * { box-sizing: border-box; font-style: normal !important; }
+.ow { color: var(--ow-color-ink-900); font-family: var(--ow-font-family-text); font-feature-settings: "cv08" 1 !important; font-variation-settings: "opsz" 32; -webkit-font-smoothing: antialiased; }
+
+/* Type */
+.ow-h { font-family: var(--ow-font-family-display); font-weight: 600; letter-spacing: var(--ow-font-tracking-display); line-height: 1.04; font-variation-settings: normal; color: var(--ow-color-ink-900); margin: 0; text-wrap: balance; }
+.ow-k { color: var(--ow-color-brand-waka); }                       /* the key words of a headline */
+.ow-banner { font-family: var(--ow-font-family-banner); font-weight: 800; letter-spacing: var(--ow-font-tracking-banner); line-height: 1.02; font-variation-settings: normal; margin: 0; }
+.ow-num { font-family: var(--ow-font-family-display); font-weight: 600; letter-spacing: -0.045em; line-height: .9; font-variant-numeric: tabular-nums; font-variation-settings: normal; }
+.ow-t { font-family: var(--ow-font-family-text); font-feature-settings: "cv08" 1 !important; letter-spacing: var(--ow-font-tracking-text); }
+.ow-mono { font-family: var(--ow-font-family-mono); font-weight: 500; letter-spacing: -0.01em; font-feature-settings: normal !important; font-variation-settings: normal; }
+.ow-eyebrow { display: inline-flex; align-items: center; gap: .45em; font-family: var(--ow-font-family-text); font-weight: 500; color: var(--ow-color-ink-500); letter-spacing: -0.005em; }
+.ow-eyebrow img { height: 1.1em; width: auto; }
+.ow-foot { font-family: var(--ow-font-family-text); font-weight: 400; color: var(--ow-color-ink-500); letter-spacing: -0.005em; }
+
+/* The blue highlight: one fact per frame */
+.ow-hl { background: var(--ow-color-brand-waka); color: #FFFFFF; padding: 0 .14em; border-radius: .12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* The Waka note: the face plus a blue pill, joined to its point by a dashed blue line */
+.ow-note { display: inline-flex; align-items: center; gap: .4em; padding: .32em .8em .32em .32em; border-radius: 999px; background: var(--ow-color-brand-waka); color: #FFFFFF; font-family: var(--ow-font-family-text); font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; box-shadow: var(--ow-shadow-blue); }
+.ow-note .ow-face { width: 1.45em; height: 1.45em; }
+.ow-note.is-light { background: #FFFFFF; color: var(--ow-color-brand-waka); box-shadow: var(--ow-shadow-card); }
+.ow-dash { fill: none; stroke: var(--ow-color-brand-waka); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 9; }
+.ow-dot { fill: var(--ow-color-brand-waka); }
+
+/* The face (the logo, never redrawn: use the SVG files) */
+.ow-face { display: inline-block; flex: none; }
+/* The lockup, measured on the official banner (16 Dec): the face is 1.69 x the cap height of the word "OpenWaka" (cap .745em),
+   centred on the capitals (.036em below the text box's centre), 0.41 cap heights from the W's ink; no tracking. */
+.ow-lockup { display: inline-flex; align-items: center; gap: .295em; font-family: var(--ow-font-family-banner); font-weight: 800; letter-spacing: var(--ow-font-tracking-wordmark); line-height: 1; font-variation-settings: normal; }
+.ow-lockup .ow-face { width: 1.259em; height: 1.259em; position: relative; top: .036em; }
+
+/* Surfaces */
+.ow-card { background: #FFFFFF; border-radius: var(--ow-radius-m); box-shadow: var(--ow-shadow-card); }
+.ow-window { background: #FFFFFF; border-radius: var(--ow-radius-l); box-shadow: var(--ow-shadow-lift); overflow: hidden; border: 1px solid rgba(10,10,10,.06); }
+.ow-window-bar { height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 18px; border-bottom: 1px solid var(--ow-color-surface-line); background: #FBFBFC; }
+.ow-window-bar i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+.ow-window-bar i:nth-child(1) { background: #FF5F57; } .ow-window-bar i:nth-child(2) { background: #FEBC2E; } .ow-window-bar i:nth-child(3) { background: #28C840; }
+.ow-chip { display: inline-flex; align-items: center; gap: .45em; padding: .3em .8em; border-radius: 999px; background: var(--ow-color-surface-wash); color: var(--ow-color-ink-700); font-weight: 500; white-space: nowrap; }
+.ow-chip.is-blue { background: var(--ow-color-blue-50); color: var(--ow-color-brand-waka); }
+.ow-chip.is-done::before { content: ""; width: .5em; height: .5em; border-radius: 50%; background: var(--ow-color-status-done); }
+.ow-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em; height: 2.6em; padding: 0 1.25em; border-radius: 999px; font-family: var(--ow-font-family-text); font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+.ow-btn.is-blue { background: var(--ow-color-brand-waka); color: #FFFFFF; box-shadow: var(--ow-shadow-blue); }
+.ow-btn.is-ink { background: var(--ow-color-ink-900); color: #FFFFFF; }
+.ow-btn.is-ghost { background: #FFFFFF; color: var(--ow-color-ink-900); box-shadow: inset 0 0 0 1.5px var(--ow-color-surface-line); }
+.ow-hair { height: 1px; background: var(--ow-color-surface-line); border: 0; }
+
+/* Grounds */
+.ow-ground-white { background: #FFFFFF; }
+.ow-floor { background: radial-gradient(60% 46% at 50% 100%, rgba(16,41,214,.10), rgba(16,41,214,0) 70%), #FFFFFF; }
+.ow-field-mint { background: var(--ow-color-field-mint); }
+.ow-field-sky { background: var(--ow-color-field-sky); }
+.ow-field-periwinkle { background: var(--ow-color-field-periwinkle); }
+.ow-field-lilac { background: var(--ow-color-field-lilac); }
+.ow-field-grey { background: var(--ow-color-field-grey); }
+.ow-field-paper { background: var(--ow-color-field-paper); }
+.ow-field-blue { background: var(--ow-color-brand-waka); color: #FFFFFF; }
+.ow-night { background: radial-gradient(70% 60% at 78% 18%, rgba(74,95,240,.42), rgba(74,95,240,0) 70%), radial-gradient(50% 50% at 10% 100%, rgba(16,41,214,.55), rgba(16,41,214,0) 70%), var(--ow-color-brand-night); color: #FFFFFF; }
+.ow-night .ow-h, .ow-field-blue .ow-h { color: #FFFFFF; }
+.ow-night .ow-k { color: var(--ow-color-blue-200); }
+.ow-night .ow-foot { color: rgba(255,255,255,.62); }
+
+/* The rings (V3 end card) */
+.ow-rings { position: absolute; border-radius: 50%; border: 3px solid rgba(16,41,214,.16); }
+.ow-night .ow-rings, .ow-field-blue .ow-rings { border-color: rgba(255,255,255,.22); }
