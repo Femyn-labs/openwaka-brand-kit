@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenWaka Brand: logo, colour and type</title>
+<meta name="claude:search" content="The OpenWaka brand page: logo files in SVG and PNG, clear space, colour variants, misuse examples, colour values, typography, motion and loading rules for the Waka face. A public brand kit and press kit with download links, copy buttons and a zip of every logo, like the brand pages big software companies publish.">
+<link rel="icon" href="files/avatar/favicon.svg" type="image/svg+xml">
+<!--
+  OpenWaka brand page, v1.0, 16 Dec 2026. A static page for openwaka.com/brand.
+  The look is OpenWaka's own kit: white ground, Waka blue, Outfit, Inter, Geist Mono,
+  the face. Every logo file is made by raw/make_logos.py and raw/make_pngs.py from the official geometry.
+-->
+<style>
+@font-face { font-family: "OW Outfit"; src: url(assets/fonts/Outfit-OW-var.woff) format("woff"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "OW Inter"; src: url(assets/fonts/InterSerifI.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "OW Jakarta"; src: url(assets/fonts/PlusJakartaSans-OW-var.woff) format("woff"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "OW Mono"; src: url(assets/fonts/geistmono-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "OW Mono"; src: url(assets/fonts/geistmono-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  --blue: #1029D6; --night: #07178B; --blue-50: #F3F5FE; --blue-100: #E3E8FD; --blue-200: #B7C2F8;
+  --ink: #0A0A0A; --ink-700: #3A3A40; --ink-500: #6E6E73; --ink-300: #A8A8AE;
+  --wash: #F4F5F8; --line: #E6E6EA; --white: #FFFFFF;
+  --done: #2FB67C; --failed: #E5302F;
+  --display: "OW Outfit", Outfit, sans-serif; --text: "OW Inter", Inter, sans-serif;
+  --mono: "OW Mono", "Geist Mono", ui-monospace, monospace; --banner: "OW Jakarta", "Plus Jakarta Sans", sans-serif;
+  --rail: 236px; --ease-out: cubic-bezier(.215,.61,.355,1); --ease-move: cubic-bezier(.455,.03,.515,.955);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 32px; }
+body { margin: 0; background: var(--white); color: var(--ink); font-family: var(--text); font-size: 16px; line-height: 1.62;
+  font-feature-settings: "cv08" 1; letter-spacing: -0.006em; -webkit-font-smoothing: antialiased; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+code, .mono { font-family: var(--mono); font-size: .86em; letter-spacing: 0; }
+:not(pre) > code { background: var(--wash); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+img { display: block; }
+
+/* rail */
+.rail { position: fixed; inset: 0 auto 0 0; width: var(--rail); border-right: 1px solid var(--line); background: #FCFCFD;
+  padding: 26px 22px; display: flex; flex-direction: column; z-index: 5; }
+.rail .home { display: block; margin-bottom: 34px; }
+.rail .home img { height: 26px; width: auto; max-width: 100%; }
+.rail h6, .rail .h6 { margin: 18px 0 8px; font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-500); }
+.rail nav a { display: block; padding: 5px 0; color: var(--ink-700); font-size: 14px; }
+.rail nav a:hover { color: var(--ink); text-decoration: none; }
+.rail nav a.on { color: var(--blue); font-weight: 600; }
+.rail .foot { margin-top: auto; border-top: 1px solid var(--line); padding-top: 14px; font: 400 11px/1.5 var(--mono); color: var(--ink-500); }
+
+main { margin-left: var(--rail); padding: 64px 72px 120px; }
+.wrap { max-width: 1080px; margin: 0 auto; }
+
+/* type */
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+h1 { font-family: var(--display); font-weight: 600; font-size: 96px; line-height: .98; letter-spacing: -0.04em; margin: 18px 0 22px; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 46px; line-height: 1.06; letter-spacing: -0.032em; margin: 12px 0 12px; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 8px; }
+.lead { font-size: 19px; line-height: 1.55; color: var(--ink-700); max-width: 660px; margin: 0; }
+.cap { font: 400 11.5px/1.55 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-500); margin: 10px 0 0; }
+.k { color: var(--blue); }
+
+section { padding-top: 96px; margin-top: 96px; border-top: 1px solid var(--line); }
+section:first-of-type { border-top: 0; margin-top: 56px; padding-top: 0; }
+.sec-head { margin-bottom: 36px; }
+.sec-head::before { content: ""; display: block; width: 26px; height: 3px; background: var(--blue); border-radius: 2px; margin-bottom: 18px; }
+
+ul.rules { list-style: none; padding: 0; margin: 34px 0 0; display: grid; gap: 10px; max-width: 860px; }
+ul.rules li { position: relative; padding-left: 20px; color: var(--ink-700); }
+ul.rules li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+ul.rules b { color: var(--ink); font-weight: 600; }
+
+/* buttons */
+.btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 30px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 10px; font: 600 14.5px/1 var(--text);
+  border: 1px solid var(--line); background: var(--white); color: var(--ink); cursor: pointer; }
+.btn:hover { text-decoration: none; border-color: var(--ink-300); }
+.btn.blue { background: var(--blue); border-color: var(--blue); color: #fff; box-shadow: 0 1px 2px rgba(16,41,214,.2), 0 6px 16px rgba(16,41,214,.2); }
+.btn.blue:hover { background: #0D23BC; }
+.btn svg { width: 16px; height: 16px; }
+.meta { font: 400 12px/1.5 var(--mono); color: var(--ink-500); margin-top: 14px; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1fr 420px; gap: 48px; align-items: center; }
+.hero-art { position: relative; height: 420px; border-radius: 28px; background: var(--blue); overflow: hidden; }
+.hero-art .giant { position: absolute; width: 470px; height: 470px; right: -150px; top: 26px; }
+.hero-art .tag { position: absolute; left: 26px; bottom: 24px; font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.72); }
+.hero-art .lock { position: absolute; left: 26px; top: 28px; height: 40px; }
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
+.pillars div { background: var(--wash); border-left: 3px solid var(--blue); padding: 18px 20px; border-radius: 0 10px 10px 0; font-size: 14.5px; color: var(--ink-700); }
+.pillars b { color: var(--ink); }
+
+/* tiles */
+.tile { background: var(--wash); border-radius: 18px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.tile.white { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.dl { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: 14px; color: var(--ink-500); flex-wrap: wrap; }
+.dl a, .dl button { font: 600 13.5px/1 var(--text); color: var(--blue); background: none; border: 0; padding: 0; cursor: pointer; }
+.dl .sep { width: 1px; height: 14px; background: var(--line); }
+
+table.t { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 14px; margin-top: 28px; }
+table.t th { text-align: left; font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-500); background: #FAFAFB; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+table.t td { padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.t tr:last-child td { border-bottom: 0; }
+table.t td a { margin-right: 14px; font-weight: 600; }
+table.t td .mono { color: var(--ink-700); }
+
+/* clear space */
+.cs svg { width: 100%; height: auto; display: block; }
+.cs-tile { background: var(--wash); border-radius: 18px; padding: 34px; }
+.cs-tile.sm { height: 330px; display: flex; align-items: center; justify-content: center; }
+.cs-tile.sm svg { width: 100%; height: 100%; }
+
+/* variants */
+.var { height: 190px; border-radius: 16px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+.var img { width: 72%; height: auto; max-height: 56px; }
+.var img.sq { width: auto; height: 92px; max-height: none; }
+.var.photo { background: #EECCB1 url(assets/img/photo.jpg) 32px 50% / auto 150% no-repeat; justify-content: flex-start; padding-left: 26px; }
+
+/* misuse */
+.mis { border-radius: 16px; overflow: hidden; border: 1px solid #F2C9C9; background: #fff; }
+.mis.ok { border-color: #BFE6D1; }
+.mis .stage { height: 150px; background: var(--wash); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.mis p { margin: 0; padding: 13px 16px 15px; font-size: 14px; color: var(--ink-700); display: flex; gap: 8px; }
+.mis p::before { content: "\2715"; color: var(--failed); font-weight: 700; font-size: 12px; line-height: 1.9; }
+.mis.ok p::before { content: "\2713"; color: var(--done); }
+.mini-lock { display: flex; align-items: center; height: 40px; }
+.mini-lock .f { width: 40px; height: 40px; }
+.mini-lock .w { height: 30.4px; margin-left: 9.8px; position: relative; top: 3px; }
+.mis .stage > img { max-width: 84%; height: auto !important; }
+
+/* co-branding */
+.cob { display: flex; align-items: center; justify-content: center; gap: 0; height: 200px; }
+.cob .rule { width: 1px; height: 64px; background: var(--ink-300); margin: 0 40px; }
+.cob .partner { font-family: var(--display); font-weight: 600; font-size: 63px; letter-spacing: -0.03em; line-height: 1; color: var(--ink); }
+
+/* app logos */
+.row-logos { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 34px 40px; }
+.row-logos img { height: 34px; width: auto; }
+.wall { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; padding: 26px; }
+.wall span { height: 64px; border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgba(10,10,10,.06), 0 4px 10px rgba(10,10,10,.06); display: flex; align-items: center; justify-content: center; }
+.wall span img { height: 30px; }
+.wall span.disc { border-radius: 50%; width: 64px; justify-self: center; background: var(--blue-100); }
+
+/* face states */
+.face-stage { height: 230px; }
+.face-svg { width: 132px; height: 132px; overflow: visible; }
+.face-svg .eye, .face-svg .wink { transform-box: fill-box; transform-origin: 50% 50%; }
+.blinking .eye { animation: blink 3.2s infinite; }
+@keyframes blink { 0%, 86%, 100% { transform: scaleY(1); } 90% { transform: scaleY(.08); } 94% { transform: scaleY(1); } }
+.squinting .wink { animation: squint 3.2s infinite; transform-origin: 50% 80%; }
+@keyframes squint { 0%, 70%, 100% { transform: scaleY(1); } 76% { transform: scaleY(.28) translateY(5%); } 88% { transform: scaleY(.28) translateY(5%); } 94% { transform: scaleY(1); } }
+.giant .eye { animation: blink 5s infinite; }
+
+/* ball */
+.ball-stage { height: 360px; background: var(--wash); }
+.ball-stage img { height: 280px; animation: bob 4s var(--ease-move) infinite; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* colour */
+.swatch-hero { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 18px; }
+.chip-big { border-radius: 18px; min-height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; cursor: pointer; text-align: center; }
+.chip-big .hex { font-family: var(--display); font-weight: 600; font-size: 46px; letter-spacing: -0.02em; line-height: 1; }
+.chip-big .nm { font: 400 12px/1 var(--mono); opacity: .8; margin-top: 10px; letter-spacing: .04em; }
+table.t.vals td:first-child { width: 104px; color: var(--ink-500); white-space: nowrap; }
+table.t.vals td:nth-child(2) { white-space: nowrap; }
+table.t.vals td[colspan] { white-space: normal; }
+.ramp { display: grid; border-radius: 14px; overflow: hidden; margin-top: 14px; box-shadow: inset 0 0 0 1px var(--line); }
+.ramp div { height: 112px; padding: 10px; display: flex; flex-direction: column; justify-content: flex-end; font: 500 11px/1.45 var(--mono); cursor: pointer; }
+.ramp div:hover { outline: 2px solid var(--ink); outline-offset: -2px; }
+.fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+.field { border-radius: 14px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; background: #fff; }
+.field .sw { height: 96px; display: flex; align-items: flex-end; padding: 12px 14px; font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: -0.02em; }
+.field .info { padding: 11px 14px 13px; font-size: 13.5px; color: var(--ink-700); }
+.field .info .mono { display: block; color: var(--ink-500); font-size: 11.5px; margin-bottom: 2px; }
+.label { font: 500 11.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-500); margin: 44px 0 0; }
+
+/* typography */
+.face-row { padding: 34px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 12px 40px; }
+.face-row:first-of-type { border-top: 0; padding-top: 0; }
+.face-row .spec { grid-column: 1 / -1; }
+.face-row .tagline { display: flex; align-items: center; gap: 10px; font: 400 12px/1 var(--mono); color: var(--ink-500); }
+.face-row .badge { font: 500 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--blue); background: var(--blue-50); border-radius: 6px; padding: 6px 8px; }
+.face-row .sample { margin: 14px 0 6px; line-height: 1.02; }
+.face-row p { margin: 0; font-size: 14.5px; color: var(--ink-700); }
+.face-row p b { color: var(--ink); }
+.scale td:nth-child(-n+3) { white-space: nowrap; }
+.scale .ex { line-height: 1.1; color: var(--ink); }
+
+/* motion */
+.motion-stage { height: 300px; border-radius: 18px; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.motion-stage .rv { display: flex; align-items: center; }
+.rv .f { width: 64px; height: 64px; opacity: 0; transform: scale(.7); }
+.rv .w { height: 48.7px; margin-left: 15.7px; position: relative; top: 4.8px; opacity: 0; transform: translateY(40px); }
+.rv.play .f { animation: pop .5s var(--ease-out) forwards; }
+.rv.play .w { animation: rise .5s var(--ease-out) .24s forwards; }
+.rv.play .f .eye { animation: blink1 .26s var(--ease-move) .86s 1; }
+@keyframes pop { 0% { opacity: 0; transform: scale(.7); } 60% { opacity: 1; transform: scale(1.04); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes rise { to { opacity: 1; transform: translateY(0); } }
+@keyframes blink1 { 0%,100% { transform: scaleY(1); } 45% { transform: scaleY(.08); } }
+.replay { position: absolute; right: 14px; bottom: 14px; }
+.replay button { font: 600 12.5px/1 var(--text); background: rgba(255,255,255,.92); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; color: var(--ink); }
+.motion-stage .tag { position: absolute; left: 16px; bottom: 16px; font: 500 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-500); }
+.motion-stage.on-blue .tag { color: rgba(255,255,255,.7); }
+.eases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+.ease { border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+.ease svg { width: 100%; height: 90px; display: block; }
+.ease .n { font: 600 14px/1.3 var(--text); margin-top: 8px; }
+.ease .u { font-size: 13px; color: var(--ink-500); }
+.ease .mono { font-size: 11px; color: var(--ink-500); display: block; margin-top: 4px; }
+
+/* loading */
+.load .face-svg { width: 84px; height: 84px; }
+.load .eye { animation: think-eye 1.6s var(--ease-move) infinite; }
+.load .wink { animation: think-wink 1.6s var(--ease-move) infinite; transform-origin: 50% 80%; }
+@keyframes think-eye { 0%, 30%, 100% { transform: scaleY(1); } 12% { transform: scaleY(.1); } }
+@keyframes think-wink { 0%, 44%, 76%, 100% { transform: scaleY(1); } 58% { transform: scaleY(.25); } }
+.chat-line { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 14px; padding: 12px 16px 12px 12px; box-shadow: 0 1px 2px rgba(10,10,10,.06), 0 8px 22px rgba(10,10,10,.08); }
+.chat-line .face-svg { width: 36px; height: 36px; }
+.chat-line b { font-size: 14.5px; }
+.chat-line span { font-size: 14.5px; color: var(--ink-500); }
+
+/* templates */
+.tpls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.tpl .img { border-radius: 12px; overflow: hidden; background: var(--wash); box-shadow: inset 0 0 0 1px var(--line); aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; }
+.tpl .img img { max-width: 100%; max-height: 100%; }
+.tpl .n { font-weight: 600; font-size: 14.5px; margin-top: 10px; }
+.tpl .s { font: 400 11.5px/1.4 var(--mono); color: var(--ink-500); }
+
+/* words */
+.breath { font-family: var(--display); font-weight: 600; font-size: 36px; line-height: 1.2; letter-spacing: -0.025em; max-width: 920px; margin: 0; }
+.hl { background: var(--blue); color: #fff; border-radius: 8px; padding: 0 .16em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.say { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-top: 30px; font-size: 14.5px; }
+.say div { padding: 12px 18px; border-bottom: 1px solid var(--line); }
+.say div:nth-child(odd) { border-right: 1px solid var(--line); }
+.say .h { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-500); background: #FAFAFB; padding: 14px 18px; }
+.say .no { color: var(--ink-500); text-decoration: line-through; text-decoration-color: var(--failed); }
+
+/* about */
+.copy-card { border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; margin-top: 16px; }
+.copy-card .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.copy-card .top span { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-500); }
+.copy-card button { font: 600 13px/1 var(--text); color: var(--blue); background: var(--blue-50); border: 0; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+.copy-card p { margin: 0; font-size: 16.5px; color: var(--ink); max-width: 860px; }
+
+footer { margin-top: 120px; padding-top: 28px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 20px; font: 400 12px/1.6 var(--mono); color: var(--ink-500); }
+
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); background: var(--ink); color: #fff; font: 500 13px/1 var(--text);
+  padding: 12px 16px; border-radius: 10px; opacity: 0; pointer-events: none; transition: opacity .2s var(--ease-out), transform .2s var(--ease-out); z-index: 9; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+.hero-art :focus-visible, .on-blue :focus-visible, .chip-big:focus-visible { outline-color: #fff; }
+.chip-big:focus-visible, .ramp div:focus-visible, .field:focus-visible { outline-offset: -4px; }
+.skip { position: absolute; left: 12px; top: -48px; z-index: 20; background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 8px; font: 600 14px/1 var(--text); }
+.skip:focus { top: 12px; text-decoration: none; }
+.which td:nth-child(3) { white-space: nowrap; }
+.names { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.name-card { background: #fff; box-shadow: inset 0 0 0 1px var(--line); border-radius: 18px; padding: 28px 28px 24px; }
+.name-card .big { font: 600 52px/1 var(--display); letter-spacing: -0.035em; }
+.name-card p { margin: 12px 0 18px; color: var(--ink-700); font-size: 15.5px; line-height: 1.5; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; background: var(--wash); font: 500 14px/1 var(--text); color: var(--ink); }
+.chips .ok::before, .chips .no::before { content: ""; width: 8px; height: 8px; border-radius: 50%; }
+.chips .ok::before { background: var(--done); } .chips .no { color: var(--ink-500); text-decoration: line-through; text-decoration-color: var(--failed); }
+.chips .no::before { background: var(--failed); }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 12px; }
+.fact { background: #fff; box-shadow: inset 0 0 0 1px var(--line); border-radius: 18px; padding: 22px 22px 20px; }
+.fact b { display: block; font: 600 44px/1 var(--display); letter-spacing: -0.035em; color: var(--ink); }
+.fact b .u { color: var(--blue); }
+.fact > span { display: block; margin-top: 10px; font-size: 14.5px; line-height: 1.45; color: var(--ink-700); }
+.vid { aspect-ratio: 16 / 9; } .vid video { width: 100%; height: 100%; object-fit: contain; display: block; }
+.stills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.still { margin: 0; } .still .img { border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--wash); box-shadow: inset 0 0 0 1px var(--line); }
+.still img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.still figcaption { font-size: 14.5px; line-height: 1.45; color: var(--ink-700); margin-top: 10px; }
+.sub { margin-top: 56px; }
+.usage { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; font-size: 14.5px; line-height: 1.55; color: var(--ink-700); }
+.usage b { color: var(--ink); }
+
+@media (max-width: 1100px) { .hero { grid-template-columns: 1fr; } .grid4, .eases, .facts { grid-template-columns: 1fr 1fr; }
+  .ramp { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)) !important; }
+  .row-logos { flex-wrap: wrap; justify-content: center; gap: 22px 30px; padding: 26px 22px; }
+  .motion-stage .rv { scale: .82; } .stills { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 860px) {
+  .rail { position: sticky; inset: 0 0 auto 0; top: 0; z-index: 8; width: auto; height: auto; flex-direction: row; align-items: center; gap: 22px;
+    padding: 8px 22px; border-right: 0; border-bottom: 1px solid var(--line); background: rgba(252,252,253,.96); overflow-x: auto; white-space: nowrap; }
+  .rail .home { margin: 0; flex: none; } .rail .home img { height: 24px; }
+  .rail .h6, .rail .foot { display: none; }
+  .rail nav { display: flex; gap: 20px; } .rail nav a { flex: none; padding: 10px 0; }
+  html { scroll-padding-top: 64px; }
+  main { margin-left: 0; padding: 36px 22px 80px; }
+  h1 { font-size: 64px; } h2 { font-size: 34px; }
+  .hero-art { height: 300px; }
+  .hero-art .giant { width: 240px; height: 240px; right: -100px; top: auto; bottom: -50px; }
+  .tile img, .var img { max-width: 86%; object-fit: contain; }
+  .cs-tile { padding: 16px; }
+  footer { flex-direction: column; }
+  .face-row .sample { font-size: clamp(34px, 10.5vw, 72px) !important; }
+  .dl a, .dl button, table.t td a { padding: 9px 4px; }
+  .replay button, .copy-card button { min-height: 40px; }
+  .grid2, .grid3, .pillars, .swatch-hero, .fields, .tpls, .face-row, .stills, .facts, .names { grid-template-columns: 1fr; }
+  table.t { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.t th, table.t td { padding: 12px 12px; }
+  table.t.vals td:nth-child(3), table.t td:last-child { min-width: 150px; }
+  .which td:first-child { min-width: 190px; } .which td:nth-child(2) { white-space: nowrap; }
+  .cob { height: auto; padding: 28px 14px; }
+  .cob img { height: 40px !important; }
+  .cob .rule { margin: 0 14px; height: 40px; }
+  .cob .partner { font-size: 36px; }
+  .wall { grid-template-columns: repeat(4, 1fr); padding: 18px; }
+}
+@media (min-width: 561px) and (max-width: 860px) { #misuse-grid, .grid3.load { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .eases { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rv .f, .rv .w { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#top">Skip to content</a>
+<aside class="rail">
+  <a class="home" href="#top" aria-label="OpenWaka brand, top"><img src="files/logo/openwaka-lockup-colour.svg" alt="OpenWaka"></a>
+  <nav aria-label="Brand sections">
+    <div class="h6">Logo</div>
+    <a href="#logo-files">Logo files</a><a href="#clear-space">Clear space</a><a href="#colour-variants">Colour variants</a>
+    <a href="#misuse">Misuse</a><a href="#co-branding">Co-branding</a><a href="#app-logos">Other apps' logos</a>
+    <div class="h6">Waka</div>
+    <a href="#face">The face</a><a href="#ball">The ball</a>
+    <div class="h6">System</div>
+    <a href="#colour">Colour</a><a href="#typography">Typography</a><a href="#motion">Motion</a><a href="#loading">Loading</a>
+    <div class="h6">In use</div>
+    <a href="#naming">Naming</a><a href="#templates">Templates</a><a href="#press">Press stills</a><a href="#words">Words</a><a href="#about">About OpenWaka</a>
+  </nav>
+  <div class="foot">Brand v1.0 · 16 Dec 2026</div>
+</aside>
+
+<main id="top" tabindex="-1"><div class="wrap">
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="eyebrow">Brand assets and guidelines · public edition</div>
+    <h1>OpenWaka<br>Brand</h1>
+    <p class="lead">The face, the logo files, the colours and the type, with the rules for using them. Use the artwork as supplied.</p>
+    <div class="btns">
+      <a class="btn blue" href="openwaka-brand-kit.zip" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v7.5M4.8 7 8 10.2 11.2 7M3 13h10"/></svg>Download brand kit</a>
+      <a class="btn" href="#logo-files">Logo files</a>
+      <a class="btn" href="#colour">Colours</a>
+    </div>
+    <div class="meta" id="kit-meta">SVG + PNG · lockup, face, wordmark, ball, avatars · colour, white, ink, blue · logo motion MP4s · press stills</div>
+  </div>
+  <div class="hero-art" role="img" aria-label="The Waka face on Waka blue">
+    <img class="lock" src="files/logo/openwaka-lockup-white.svg" alt="">
+    <svg class="giant face-svg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#fff"/><circle class="eye" cx="23" cy="32" r="6.5" fill="#1029D6"/><path class="wink" d="M35 33.5 Q41.5 25.5 48 33.5" fill="none" stroke="#1029D6" stroke-width="5.5" stroke-linecap="round"/></svg>
+    <div class="tag">Waka blue · #1029D6</div>
+  </div>
+</div>
+<div class="pillars">
+  <div><b>Say OpenWaka, meet Waka.</b> OpenWaka is the product and the company. Waka is the coworker you talk to. Docs, talks, posts and press may use both names and the logo as shown here.</div>
+  <div><b>Ask before co-branding.</b> Ask the OpenWaka team before you put a partner's logo next to ours or announce something together.</div>
+  <div><b>Use it as supplied.</b> The face and the lockup are drawn once. Never redraw, re-type, recolour or rearrange them.</div>
+</div>
+
+<!-- LOGO FILES -->
+<section id="logo-files">
+  <div class="sec-head">
+    <div class="eyebrow">Logo</div>
+    <h2>Three forms, one face</h2>
+    <p class="lead">The lockup, the face and the wordmark. The lockup is the default. The face carries the brand alone wherever space is square or tight.</p>
+  </div>
+  <div class="tile white" style="height:300px"><img src="files/logo/openwaka-lockup-colour.svg" alt="The OpenWaka lockup" style="height:96px;max-width:86%"></div>
+  <p class="cap">Primary lockup: the face, then "OpenWaka". The default wherever there is room for it.</p>
+  <div class="dl"><span>Download</span><a href="files/logo/openwaka-lockup-colour.svg" download>SVG</a><a href="files/logo/openwaka-lockup-colour.png" download>PNG</a><span class="sep"></span><button data-copysvg="files/logo/openwaka-lockup-colour.svg">Copy SVG</button></div>
+  <div class="grid2" style="margin-top:34px">
+    <div>
+      <div class="tile white" style="height:230px"><img src="files/logo/openwaka-face-colour.svg" alt="The Waka face" style="height:112px"></div>
+      <p class="cap">The face alone: avatars, app icons, favicons, chat bubbles and any square or tight space.</p>
+      <div class="dl"><span>Download</span><a href="files/logo/openwaka-face-colour.svg" download>SVG</a><a href="files/logo/openwaka-face-colour.png" download>PNG</a><span class="sep"></span><button data-copysvg="files/logo/openwaka-face-colour.svg">Copy SVG</button></div>
+    </div>
+    <div>
+      <div class="tile white" style="height:230px"><img src="files/logo/openwaka-wordmark-ink.svg" alt="The OpenWaka wordmark" style="height:44px;max-width:86%"></div>
+      <p class="cap">The wordmark alone: where the face already sits nearby, such as a nav bar beside an app icon.</p>
+      <div class="dl"><span>Download</span><a href="files/logo/openwaka-wordmark-ink.svg" download>SVG</a><a href="files/logo/openwaka-wordmark-ink.png" download>PNG</a><span class="sep"></span><button data-copysvg="files/logo/openwaka-wordmark-ink.svg">Copy SVG</button></div>
+    </div>
+  </div>
+  <h3 class="sub">Which file to use</h3>
+  <table class="t which">
+    <thead><tr><th>Where it goes</th><th>Use</th><th>File</th><th>PNG size</th></tr></thead>
+    <tbody>
+      <tr><td>On white or a light ground</td><td><b>Lockup, colour</b></td><td><a href="files/logo/openwaka-lockup-colour.svg" download>openwaka-lockup-colour.svg</a></td><td class="mono">2048 × 370</td></tr>
+      <tr><td>On Waka blue, Night or a photo</td><td><b>Lockup, white</b></td><td><a href="files/logo/openwaka-lockup-white.svg" download>openwaka-lockup-white.svg</a></td><td class="mono">2048 × 370</td></tr>
+      <tr><td>One-colour print, stamps, engraving</td><td><b>Lockup, ink or blue</b></td><td><a href="files/logo/openwaka-lockup-ink.svg" download>openwaka-lockup-ink.svg</a></td><td class="mono">2048 × 370</td></tr>
+      <tr><td>A square or tight space</td><td><b>Face, colour</b></td><td><a href="files/logo/openwaka-face-colour.svg" download>openwaka-face-colour.svg</a></td><td class="mono">2048 × 2048</td></tr>
+      <tr><td>A profile picture on X, LinkedIn or Slack</td><td><b>Avatar, blue</b></td><td><a href="files/avatar/openwaka-avatar-blue.svg" download>openwaka-avatar-blue.svg</a></td><td class="mono">1024 × 1024</td></tr>
+      <tr><td>Dark mode, a black ground or black merch</td><td><b>Avatar, black</b></td><td><a href="files/avatar/openwaka-avatar-black.svg" download>openwaka-avatar-black.svg</a></td><td class="mono">1024 × 1024</td></tr>
+      <tr><td>A browser tab</td><td><b>Favicon</b></td><td><a href="files/avatar/favicon.svg" download>favicon.svg</a></td><td class="mono">16, 32 and 48 in .ico</td></tr>
+      <tr><td>An iPhone home screen</td><td><b>Apple touch icon</b></td><td><a href="files/avatar/apple-touch-icon.png" download>apple-touch-icon.png</a></td><td class="mono">180 × 180</td></tr>
+      <tr><td>A cover or a thumbnail where Waka arrives</td><td><b>The ball</b></td><td><a href="files/ball/waka-ball.svg" download>waka-ball.svg</a></td><td class="mono">1682 × 1928</td></tr>
+    </tbody>
+  </table>
+  <h3 class="sub" style="margin-top:44px">Every file</h3>
+  <table class="t" id="asset-table" style="margin-top:12px">
+    <thead><tr><th>Asset</th><th>SVG</th><th>PNG · 2048 px</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="cap">Everything above in one file: <a href="openwaka-brand-kit.zip" download>openwaka-brand-kit.zip</a><span id="zip-size"></span>. Transparent backgrounds. Each file is cropped tight to the artwork, so its edges are the logo's edges.</p>
+  <ul class="rules">
+    <li><b>The face leads and "OpenWaka" follows,</b> on the right. The face is 1.69 times the cap height of the word, centred on the capitals, with 0.41 cap heights of air before the O. These are the proportions of the official OpenWaka banner.</li>
+    <li><b>Colour</b> is the face in Waka blue with white eyes, beside the word in ink. <b>White</b> swaps the disc to white and the eyes to blue. <b>Ink</b> and <b>Blue</b> are one colour, with the eyes cut out of the disc so the ground shows through.</li>
+    <li><b>Use the supplied artwork.</b> The word is outlined Plus Jakarta Sans 800 with no tracking. Never re-type it, and never redraw the face.</li>
+    <li><b>Write the names as OpenWaka and Waka.</b> Not Open Waka, OPENWAKA, Openwaka or WAKA.</li>
+  </ul>
+</section>
+
+<!-- CLEAR SPACE -->
+<section id="clear-space">
+  <div class="sec-head">
+    <div class="eyebrow">Clear space</div>
+    <h2>Half a face of air</h2>
+    <p class="lead">A is the height of the face. The lockup keeps half an A clear on every side, measured from the ink.</p>
+  </div>
+  <div class="cs-tile cs" id="cs-lockup"></div>
+  <p class="cap" id="cs-lockup-cap"></p>
+  <div class="grid2" style="margin-top:28px">
+    <div><div class="cs-tile cs sm" id="cs-face"></div><p class="cap">The face alone. A is its own height; a quarter of A clear on every side, so it can sit tight in a chat row or an avatar.</p></div>
+    <div><div class="cs-tile cs sm" id="cs-word"></div><p class="cap">The wordmark alone keeps the lockup's A: 1.69 times its cap height, as if the face were there.</p></div>
+  </div>
+  <table class="t">
+    <thead><tr><th>Smallest size</th><th>Face alone</th><th>Lockup width</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>Screen</td><td class="mono">24 px</td><td class="mono">134 px</td><td>A favicon may go down to 16 px. Everywhere else the face is 24 px or more, so the wink stays a curve.</td></tr>
+      <tr><td>Print</td><td class="mono">6 mm</td><td class="mono">34 mm</td><td>Print from the SVG. Below 6 mm the eye and the wink close up.</td></tr>
+      <tr><td>Embroidery</td><td class="mono">18 mm</td><td class="mono">100 mm</td><td>Digitise from the SVG. Thread matched to Waka blue on a physical swatch.</td></tr>
+    </tbody>
+  </table>
+  <ul class="rules">
+    <li><b>Nothing enters the band:</b> no type, rules, image edges, crops or other logos. More space is always fine.</li>
+    <li><b>The face alone needs less air</b> because it is a closed shape: a quarter of A on every side.</li>
+  </ul>
+</section>
+
+<!-- COLOUR VARIANTS -->
+<section id="colour-variants">
+  <div class="sec-head">
+    <div class="eyebrow">Colour variants</div>
+    <h2>Chosen by the ground</h2>
+    <p class="lead">Pick the version by what sits behind it. The face always keeps its eyes readable.</p>
+  </div>
+  <div class="grid3">
+    <div><div class="var" style="background:#fff;box-shadow:inset 0 0 0 1px var(--line)"><img src="files/logo/openwaka-lockup-colour.svg" alt=""></div><p class="cap">Colour on white. The default.</p></div>
+    <div><div class="var" style="background:var(--blue)"><img src="files/logo/openwaka-lockup-white.svg" alt=""></div><p class="cap">White on Waka blue. Banners, covers, end cards.</p></div>
+    <div><div class="var" style="background:var(--night)"><img src="files/logo/openwaka-lockup-white.svg" alt=""></div><p class="cap">White on Night. Stat cards and announcements.</p></div>
+    <div><div class="var photo"><img src="files/logo/openwaka-lockup-colour.svg" alt="" style="width:58%;max-height:36px"></div><p class="cap">On photography: a calm part of the picture, away from faces and screens. Colour on light photos, White on dark ones.</p></div>
+    <div><div class="var" style="background:#FDF8EE"><img src="files/logo/openwaka-lockup-ink.svg" alt=""></div><p class="cap">Ink. One-colour print, documents, stamps.</p></div>
+    <div><div class="var" style="background:#fff;box-shadow:inset 0 0 0 1px var(--line)"><img src="files/logo/openwaka-lockup-blue.svg" alt=""></div><p class="cap">Blue. One-colour print in the spot blue.</p></div>
+    <div><div class="var" style="background:#0A0A0A"><img src="files/logo/openwaka-lockup-white.svg" alt=""></div><p class="cap">White on black. Dark mode, slides on black, black merch.</p></div>
+    <div><div class="var" style="background:#fff;box-shadow:inset 0 0 0 1px var(--line)"><img class="sq" src="files/logo/openwaka-face-ink.svg" alt="" style="height:72px"></div><p class="cap">The face in black. One-colour print beside black text.</p></div>
+    <div><div class="var" style="background:var(--wash)"><img class="sq" src="files/avatar/openwaka-avatar-blue-1024.png" alt="" style="border-radius:22px"></div><p class="cap">App icon and avatar: the eyes on a full Waka blue square. Round crops give back the face.</p></div>
+    <div><div class="var" style="background:var(--blue)"><img class="sq" src="files/avatar/openwaka-avatar-white-1024.png" alt="" style="border-radius:22px"></div><p class="cap">Light app icon: blue eyes on white, for blue or busy grounds.</p></div>
+    <div><div class="var" style="background:var(--wash)"><img class="sq" src="files/avatar/openwaka-avatar-black-1024.png" alt="" style="border-radius:22px"></div><p class="cap">Black app icon: white eyes on black, for dark mode and black merch.</p></div>
+    <div><div class="var" style="background:#fff;box-shadow:inset 0 0 0 1px var(--line)"><img class="sq" src="files/logo/openwaka-face-colour.svg" alt="" style="height:64px"></div><p class="cap">Favicon: the face on its own, from the site's icon.svg.</p></div>
+  </div>
+  <ul class="rules">
+    <li><b>Colour on white and light grounds.</b> White on Waka blue, Night, black and other dark grounds. On a photo, pick by how light the part behind the logo is.</li>
+    <li><b>Ink or Blue</b> when only one colour can print.</li>
+    <li><b>Never the blue face on Night or on dark grounds:</b> blue on Night measures 1.5 : 1 and the face disappears.</li>
+  </ul>
+</section>
+
+<!-- MISUSE -->
+<section id="misuse">
+  <div class="sec-head">
+    <div class="eyebrow">Misuse</div>
+    <h2>What breaks the logo</h2>
+    <p class="lead">Real renders of the mistakes. If your artwork looks like one of these, start again from the files.</p>
+  </div>
+  <div class="grid3" id="misuse-grid"></div>
+</section>
+
+<!-- CO-BRANDING -->
+<section id="co-branding">
+  <div class="sec-head">
+    <div class="eyebrow">Co-branding</div>
+    <h2>Side by side, the same size</h2>
+  </div>
+  <div class="tile white cob"><img src="files/logo/openwaka-lockup-colour.svg" alt="OpenWaka" style="height:60px"><span class="rule"></span><span class="partner">Partner</span></div>
+  <p class="cap">Partner lockup: equal cap heights, a hairline between them, one A of air either side of the rule.</p>
+  <ul class="rules">
+    <li><b>Match cap heights, not boxes.</b> Neither name is bigger than the other.</li>
+    <li><b>OpenWaka goes first</b> in OpenWaka's material; the partner goes first in theirs.</li>
+    <li><b>The divider is a hairline:</b> 1 px on screen, 0.25 pt in print. Never a plus, a slash or a cross.</li>
+    <li><b>One colour treatment across the pair.</b> If the partner's logo must be in full colour, keep Waka in Colour on white or White on blue.</li>
+  </ul>
+</section>
+
+<!-- APP LOGOS -->
+<section id="app-logos">
+  <div class="sec-head">
+    <div class="eyebrow">Other apps' logos</div>
+    <h2>Apps stand alone</h2>
+    <p class="lead">Waka works with 1,700+ apps, so you will often show other companies' logos next to ours. They stand alone in their own colours, on white.</p>
+  </div>
+  <div class="mis ok"><div class="tile white row-logos" id="row-ok"></div><p>One row, real logos, the same visual height, no tiles, no discs. The row reads as "these apps", and the page stays ours.</p></div>
+  <div class="mis" style="margin-top:18px"><div class="tile wall" id="row-bad"></div><p>Logos on tiles and discs. Twelve boxes compete with each other and with Waka, and the frame turns into a slide.</p></div>
+  <ul class="rules">
+    <li><b>Never recolour another company's logo</b> to Waka blue or to grey, and never put it inside Waka's clear space.</li>
+    <li><b>A logo that would vanish on a colour field goes on the white ground instead.</b></li>
+    <li><b>The chat apps go in one order:</b> Slack, WhatsApp, Telegram, web chat.</li>
+    <li><b>Waka is not one of the apps.</b> The face never joins the row.</li>
+  </ul>
+</section>
+
+<!-- FACE -->
+<section id="face">
+  <div class="sec-head">
+    <div class="eyebrow">Waka</div>
+    <h2>The face is the logo</h2>
+    <p class="lead">One open eye and one wink on a blue disc. Waka has no mouth, so the eyes do the talking.</p>
+  </div>
+  <div class="grid3">
+    <div><div class="tile white face-stage"><svg class="face-svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#1029D6"/><circle class="eye" cx="23" cy="32" r="6.5" fill="#fff"/><path class="wink" d="M35 33.5 Q41.5 25.5 48 33.5" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/></svg></div><p class="cap">Rest. The logo as drawn. Every move starts and ends here.</p></div>
+    <div><div class="tile white face-stage blinking"><svg class="face-svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#1029D6"/><circle class="eye" cx="23" cy="32" r="6.5" fill="#fff"/><path class="wink" d="M35 33.5 Q41.5 25.5 48 33.5" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/></svg></div><p class="cap">Blink. The open eye squashes on Y to 8 % and back in 0.25 s.</p></div>
+    <div><div class="tile white face-stage squinting"><svg class="face-svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#1029D6"/><circle class="eye" cx="23" cy="32" r="6.5" fill="#fff"/><path class="wink" d="M35 33.5 Q41.5 25.5 48 33.5" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/></svg></div><p class="cap">Squint. The wink presses to a quarter and holds: "done".</p></div>
+  </div>
+  <ul class="rules">
+    <li><b>The open eye is on the left, the wink on the right.</b> Never mirror the face.</li>
+    <li><b>Never add a mouth, brows, cheeks, hands or a body.</b> Waka speaks through the chat, not through a drawn expression.</li>
+    <li><b>Only the eyes move,</b> and only by squashing on Y around their own centres. The disc never spins, bounces or changes colour.</li>
+    <li><b>The face is round.</b> It is never set on a tile, in a square or inside another shape.</li>
+  </ul>
+</section>
+
+<!-- BALL -->
+<section id="ball">
+  <div class="sec-head">
+    <div class="eyebrow">Waka</div>
+    <h2>Waka, the ball</h2>
+    <p class="lead">The glossy ball is Waka in person: the same face, drawn exactly as the logo, on a lit sphere.</p>
+  </div>
+  <div class="tile ball-stage"><img src="files/ball/waka-ball.svg" alt="Waka, the ball"></div>
+  <div class="dl"><span>Download</span><a href="files/ball/waka-ball.svg" download>SVG</a><a href="files/ball/waka-ball-2048.png" download>PNG</a></div>
+  <ul class="rules">
+    <li><b>Use the ball where Waka arrives:</b> a cover, a thumbnail, peeking over a pricing card, the first frame of a film.</li>
+    <li><b>The ball never replaces the face</b> in a lockup, an avatar, a favicon or an app icon.</li>
+    <li><b>Light comes from the upper left,</b> with one bounce from the floor and one contact shadow. Keep it that way when you place it in a scene.</li>
+    <li><b>One ball per frame.</b> Waka is one coworker.</li>
+  </ul>
+</section>
+
+<!-- COLOUR -->
+<section id="colour">
+  <div class="sec-head">
+    <div class="eyebrow">Colour</div>
+    <h2>One blue, one night, and flat fields</h2>
+    <p class="lead">Waka blue is the logo's own blue and the only brand blue. Night is the only dark ground. Text is ink or white.</p>
+  </div>
+  <div class="swatch-hero">
+    <div class="chip-big" style="background:var(--blue)" data-hex="#1029D6"><div class="hex">#1029D6</div><div class="nm">Waka blue · click to copy</div></div>
+    <table class="t vals" style="margin-top:0">
+      <tbody>
+        <tr><td>HEX</td><td class="mono">#1029D6</td><td><code>--ow-color-brand-waka</code></td></tr>
+        <tr><td>RGB</td><td class="mono">16 / 41 / 214</td><td>sRGB, 8 bits per channel</td></tr>
+        <tr><td>HSL</td><td class="mono">232° / 86% / 45%</td><td></td></tr>
+        <tr><td>CIE Lab</td><td class="mono">L 30.8 · a 57.0 · b −87.1</td><td>D65 / 2°. The value to hand a printer for a spot mix.</td></tr>
+        <tr><td>LCh</td><td class="mono">C 104.1 · h 303.2°</td><td>Far outside what four-colour print reaches.</td></tr>
+        <tr><td>CMYK</td><td class="mono">C93 M81 Y0 K16</td><td>Plain conversion. Prints duller; use a spot ink mixed to the Lab value when you can.</td></tr>
+        <tr><td>Hover / press</td><td class="mono">#0D23BC / #0A1DA2</td><td>Blue 600 and 700</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="swatch-hero" style="margin-top:18px">
+    <div class="chip-big" style="background:var(--night);min-height:200px" data-hex="#07178B"><div class="hex">#07178B</div><div class="nm">Night · click to copy</div></div>
+    <table class="t vals" style="margin-top:0">
+      <tbody>
+        <tr><td>RGB</td><td class="mono">7 / 23 / 139</td><td><code>--ow-color-brand-night</code></td></tr>
+        <tr><td>CIE Lab</td><td class="mono">L 18.0 · a 41.4 · b −63.2</td><td>The same hue as Waka blue, darker.</td></tr>
+        <tr><td>Use</td><td colspan="2">The only dark ground: stat cards, announcements, end cards. White type on it measures 14 : 1.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="label">The blue ramp · 50 to 950 · for product UI, charts and states</p>
+  <div class="ramp" id="ramp" style="grid-template-columns:repeat(11,1fr)"></div>
+  <p class="label">Ink and surfaces</p>
+  <div class="ramp" id="neutrals" style="grid-template-columns:repeat(7,1fr)"></div>
+  <p class="label">Fields · one per frame, holding one big line</p>
+  <div class="fields" id="fields"></div>
+  <p class="label">Status · beside a word, never on money</p>
+  <div class="fields" id="status" style="grid-template-columns:1fr 1fr"></div>
+  <ul class="rules">
+    <li><b>Waka blue is ink on light grounds</b> (the face, key words, links, the main button) and <b>a ground of its own</b> for banners and covers, with white on top.</li>
+    <li><b>Key words turn Waka blue</b> and the line ends on a full stop. One blue highlight per frame, behind the one fact.</li>
+    <li><b>Text is ink #0A0A0A or white,</b> never navy, never grey below ink 500.</li>
+    <li><b>No gradients on the logo or on text.</b> The only gradient is the light on the ball.</li>
+  </ul>
+</section>
+
+<!-- TYPOGRAPHY -->
+<section id="typography">
+  <div class="sec-head">
+    <div class="eyebrow">Typography</div>
+    <h2>Four typefaces, four jobs</h2>
+    <p class="lead">All four are open-licence (SIL OFL) and free to download.</p>
+  </div>
+  <div class="face-row">
+    <div class="spec"><div class="tagline"><span class="badge">Headlines</span>Outfit · 600 · tracking −0.035 em · <a href="https://fonts.google.com/specimen/Outfit" target="_blank" rel="noopener">Get Outfit</a></div>
+    <div class="sample" style="font-family:var(--display);font-weight:600;font-size:72px;letter-spacing:-0.035em">Waka asks before it sends.</div></div>
+    <p><b>Use for:</b> headlines, page and section titles, big numbers, quotes, anything people look at before they read.</p>
+    <p><b>Never for:</b> body text, buttons, tables, or anything under 20 px on screen. Never the wordmark.</p>
+  </div>
+  <div class="face-row">
+    <div class="spec"><div class="tagline"><span class="badge">Text</span>Inter · 400 to 600 · cv08 on · <a href="https://rsms.me/inter/" target="_blank" rel="noopener">Get Inter</a></div>
+    <div class="sample" style="font-family:var(--text);font-weight:600;font-size:52px;letter-spacing:-0.03em">Find 50 dental clinics in Campinas and list their phone numbers.</div></div>
+    <p><b>Use for:</b> everything you read and click: body copy, chat messages, buttons, labels, tables, the product UI.</p>
+    <p><b>Never for:</b> the big headline of a frame, which belongs to Outfit. Turn on <code>cv08</code> so the capital I has serifs and "AI" never reads "Al".</p>
+  </div>
+  <div class="face-row">
+    <div class="spec"><div class="tagline"><span class="badge">Literals</span>Geist Mono · 400 and 500 · <a href="https://vercel.com/font" target="_blank" rel="noopener">Get Geist Mono</a></div>
+    <div class="sample" style="font-family:var(--mono);font-weight:500;font-size:40px;letter-spacing:-0.01em">@Waka post this report every Monday at 9 AM</div></div>
+    <p><b>Use for:</b> typed prompts, URLs, hex codes, file names, times and the small uppercase labels on this page.</p>
+    <p><b>Never for:</b> sentences in a headline or body text. Mono says "this is literal", so keep it for literal things.</p>
+  </div>
+  <div class="face-row">
+    <div class="spec"><div class="tagline"><span class="badge">Banner</span>Plus Jakarta Sans · 800 · tracking −0.04 em · <a href="https://fonts.google.com/specimen/Plus+Jakarta+Sans" target="_blank" rel="noopener">Get Plus Jakarta Sans</a></div>
+    <div class="sample" style="font-family:var(--banner);font-weight:800;font-size:64px;letter-spacing:-0.04em">Meet Waka, your AI coworker.</div></div>
+    <p><b>Use for:</b> the X header, LinkedIn banners and big covers, white on Waka blue. It is the face the wordmark is drawn from.</p>
+    <p><b>Never for:</b> regular headlines, which are Outfit, or re-typing the wordmark.</p>
+  </div>
+  <table class="t scale">
+    <thead><tr><th>Token</th><th>Size / leading / tracking</th><th>Face</th><th>Example</th></tr></thead>
+    <tbody id="scale"></tbody>
+  </table>
+  <ul class="rules">
+    <li><b>One headline is one sentence at one size.</b> A smaller line above it only when it does another job, like a grey label.</li>
+    <li><b>Emphasis comes from weight or Waka blue,</b> never from italics. There are no italics in the brand.</li>
+    <li><b>Marketing headlines end on a full stop.</b> Interface titles such as "Scheduled tasks" do not. No exclamation marks.</li>
+  </ul>
+</section>
+
+<!-- MOTION -->
+<section id="motion">
+  <div class="sec-head">
+    <div class="eyebrow">Motion</div>
+    <h2>The reveal</h2>
+    <p class="lead">For intros, outros, title cards and social clips. Things rise in fast and settle.</p>
+  </div>
+  <div class="grid2">
+    <div class="motion-stage" style="background:#fff;box-shadow:inset 0 0 0 1px var(--line)">
+      <div class="rv" data-rv><svg class="f face-svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#1029D6"/><circle class="eye" cx="23" cy="32" r="6.5" fill="#fff"/><path class="wink" d="M35 33.5 Q41.5 25.5 48 33.5" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/></svg><img class="w" src="files/logo/openwaka-wordmark-ink.svg" alt=""></div>
+      <div class="tag">Reveal · #FFFFFF · 16:9</div><div class="replay"><button data-replay aria-label="Replay the reveal on white">Replay</button></div>
+    </div>
+    <div class="motion-stage on-blue" style="background:var(--blue)">
+      <div class="rv" data-rv><svg class="f face-svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#fff"/><circle class="eye" cx="23" cy="32" r="6.5" fill="#1029D6"/><path class="wink" d="M35 33.5 Q41.5 25.5 48 33.5" fill="none" stroke="#1029D6" stroke-width="5.5" stroke-linecap="round"/></svg><img class="w" src="files/logo/openwaka-wordmark-white.svg" alt=""></div>
+      <div class="tag">Reveal · #1029D6 · 16:9</div><div class="replay"><button data-replay aria-label="Replay the reveal on Waka blue">Replay</button></div>
+    </div>
+  </div>
+  <p class="cap">The face pops from 70 % with a small overshoot, "OpenWaka" rises 40 px a beat later, then the open eye blinks once. It is done in 1.1 s.</p>
+  <div class="eases" id="eases"></div>
+  <ul class="rules">
+    <li><b>Durations run from 0.12 s to 0.5 s,</b> with staggers of 0.06 s. Holds are short; nothing drifts.</li>
+    <li><b>The named moves:</b> rise in (40 px up, fading in), pop (from 70 % with a small overshoot), the highlight wipes in from the left, the dashed Waka line draws itself, the rings ripple out, the face blinks.</li>
+    <li><b>The face never spins, flips, bounces or wobbles.</b> Only its eyes move.</li>
+    <li><b>Every film is built scene by scene,</b> so any frame can be checked and the film rendered again.</li>
+  </ul>
+  <h3 class="sub">Motion files</h3>
+  <p class="lead" style="font-size:16px;margin-bottom:22px">Drop these into an intro, an outro or a loading screen. Each reveal holds on the finished lockup; the loop runs forever.</p>
+  <div class="grid3">
+    <div><div class="tile vid white" style=""><video src="files/motion/openwaka-logo-reveal.mp4" muted loop autoplay playsinline preload="metadata" aria-label="The reveal on white"></video></div><p class="cap">The reveal on white · 1920 × 1080 · 60 fps · 2.5 s</p><div class="dl"><span>Download</span><a href="files/motion/openwaka-logo-reveal.mp4" download>MP4</a></div></div>
+    <div><div class="tile vid " style="background:var(--blue)"><video src="files/motion/openwaka-logo-reveal-blue.mp4" muted loop autoplay playsinline preload="metadata" aria-label="The reveal on Waka blue"></video></div><p class="cap">The reveal on Waka blue · 1920 × 1080 · 60 fps · 2.5 s</p><div class="dl"><span>Download</span><a href="files/motion/openwaka-logo-reveal-blue.mp4" download>MP4</a></div></div>
+    <div><div class="tile vid white" style=""><video src="files/motion/waka-working-loop.mp4" style="object-fit:cover" muted loop autoplay playsinline preload="metadata" aria-label="Waka is working, a loop"></video></div><p class="cap">Waka is working, a loop · 1080 × 1080 · 60 fps · 1.6 s loop</p><div class="dl"><span>Download</span><a href="files/motion/waka-working-loop.mp4" download>MP4</a></div></div>
+  </div>
+</section>
+
+<!-- LOADING -->
+<section id="loading">
+  <div class="sec-head">
+    <div class="eyebrow">Loading</div>
+    <h2>Waka is working</h2>
+    <p class="lead">While Waka works, its eyes take turns: the open eye blinks, then the wink squints. The face never spins.</p>
+  </div>
+  <div class="grid3 load">
+    <div><div class="tile white" style="height:220px"><svg class="face-svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#1029D6"/><circle class="eye" cx="23" cy="32" r="6.5" fill="#fff"/><path class="wink" d="M35 33.5 Q41.5 25.5 48 33.5" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/></svg></div><p class="cap">On light grounds. A 1.6 s loop.</p></div>
+    <div><div class="tile" style="height:220px;background:var(--blue)"><svg class="face-svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#fff"/><circle class="eye" cx="23" cy="32" r="6.5" fill="#1029D6"/><path class="wink" d="M35 33.5 Q41.5 25.5 48 33.5" fill="none" stroke="#1029D6" stroke-width="5.5" stroke-linecap="round"/></svg></div><p class="cap">On Waka blue: the white face.</p></div>
+    <div><div class="tile" style="height:220px;padding:24px"><div class="chat-line"><svg class="face-svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#1029D6"/><circle class="eye" cx="23" cy="32" r="6.5" fill="#fff"/><path class="wink" d="M35 33.5 Q41.5 25.5 48 33.5" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/></svg><div><b>Waka</b><br><span>Checking last week's orders</span></div></div></div><p class="cap">In a chat row: the face at 36 px, beside the step it is on.</p></div>
+  </div>
+  <ul class="rules">
+    <li><b>The status line names the step</b> in plain words, like "Checking last week's orders". Never "Thinking..." on its own.</li>
+    <li><b>When the work lands, the face goes back to rest.</b> No celebration, no confetti.</li>
+  </ul>
+</section>
+
+<!-- NAMING -->
+<section id="naming">
+  <div class="sec-head">
+    <div class="eyebrow">Naming</div>
+    <h2>Say OpenWaka, meet Waka.</h2>
+    <p class="lead">Two names, two jobs. Write them the same way in posts, docs, press and partner pages.</p>
+  </div>
+  <div class="names">
+    <div class="name-card">
+      <div class="big">OpenWaka</div>
+      <p>The product, the company, the repo, the site and the word in the logo. One word, with a capital O and a capital W.</p>
+      <div class="chips"><span class="ok">OpenWaka</span><span class="no">Open Waka</span><span class="no">Openwaka</span><span class="no">OPENWAKA</span><span class="no">Open-Waka</span></div>
+    </div>
+    <div class="name-card">
+      <div class="big" style="color:var(--blue)">Waka</div>
+      <p>The coworker your team talks to, and the face in the logo. Waka takes "it".</p>
+      <div class="chips"><span class="ok">Ask Waka</span><span class="ok">Waka asks before it sends.</span><span class="no">WAKA</span><span class="no">the Waka</span><span class="no">Waka AI</span></div>
+    </div>
+  </div>
+  <ul class="rules">
+    <li><b>Waka is a coworker.</b> Write "your team's AI coworker". Never "AI employee", "hire" or "digital worker".</li>
+    <li><b>Name the chat apps in one order:</b> Slack, WhatsApp, Telegram and web chat.</li>
+    <li><b>Say what Waka does, not what it replaces.</b> Never call OpenWaka "the alternative to" another product.</li>
+    <li><b>Keep the names to OpenWaka.</b> Don't use OpenWaka or Waka in your own product, company, domain or handle.</li>
+  </ul>
+</section>
+
+<!-- TEMPLATES -->
+<section id="templates">
+  <div class="sec-head">
+    <div class="eyebrow">In use</div>
+    <h2>Templates to copy</h2>
+    <p class="lead">Layouts for posts, covers and film cards, filled with OpenWaka's own examples. Copy the structure and change the words.</p>
+  </div>
+  <div class="tpls" id="tpls"></div>
+</section>
+
+<!-- PRESS STILLS -->
+<section id="press">
+  <div class="sec-head">
+    <div class="eyebrow">Press stills</div>
+    <h2>Waka at work, frame by frame.</h2>
+    <p class="lead">Six frames from OpenWaka's launch film, in the order the job happens. Candle Co, its team and the shops are a made-up example.</p>
+  </div>
+  <div class="stills">
+    <figure class="still"><div class="img"><img src="assets/img/media/openwaka-still-01-reading-websites.jpg" alt="" loading="eager"></div><figcaption>Waka reads each gift shop's website and marks the line it will quote in its email: "Always looking for winter gifts."</figcaption><div class="dl"><span>Download</span><a href="files/media/openwaka-still-01-reading-websites.jpg" download>JPG · 1920 px</a></div></figure>
+    <figure class="still"><div class="img"><img src="assets/img/media/openwaka-still-02-slack-approval.jpg" alt="" loading="eager"></div><figcaption>In Slack, Waka reports 12 gift shops and 3 drafted emails. Nothing is sent until someone approves.</figcaption><div class="dl"><span>Download</span><a href="files/media/openwaka-still-02-slack-approval.jpg" download>JPG · 1920 px</a></div></figure>
+    <figure class="still"><div class="img"><img src="assets/img/media/openwaka-still-03-whatsapp.jpg" alt="" loading="eager"></div><figcaption>The next morning on WhatsApp, Waka says the emails went out after Nora approved them, and a shop wants 12 boxes.</figcaption><div class="dl"><span>Download</span><a href="files/media/openwaka-still-03-whatsapp.jpg" download>JPG · 1920 px</a></div></figure>
+    <figure class="still"><div class="img"><img src="assets/img/media/openwaka-still-04-orders-sheet.jpg" alt="" loading="eager"></div><figcaption>Waka adds the order, 12 boxes of winter candles, to the Orders sheet in Google Sheets.</figcaption><div class="dl"><span>Download</span><a href="files/media/openwaka-still-04-orders-sheet.jpg" download>JPG · 1920 px</a></div></figure>
+    <figure class="still"><div class="img"><img src="assets/img/media/openwaka-still-05-slack-monday-task.jpg" alt="" loading="eager"></div><figcaption>Waka saves the job as a task that runs every Monday at 9:00 AM. The emails still wait for an OK.</figcaption><div class="dl"><span>Download</span><a href="files/media/openwaka-still-05-slack-monday-task.jpg" download>JPG · 1920 px</a></div></figure>
+    <figure class="still"><div class="img"><img src="assets/img/media/openwaka-still-06-end-card.jpg" alt="" loading="eager"></div><figcaption>The film ends on the Waka face and one line: Give Waka its first job.</figcaption><div class="dl"><span>Download</span><a href="files/media/openwaka-still-06-end-card.jpg" download>JPG · 1920 px</a></div></figure>
+  </div>
+  <p class="cap">All six stills are in the brand kit zip, at 1920 px wide.</p>
+</section>
+
+<!-- WORDS -->
+<section id="words">
+  <div class="sec-head">
+    <div class="eyebrow">Words</div>
+    <h2>How Waka speaks</h2>
+  </div>
+  <p class="breath">Waka is one AI coworker <span class="hl">your whole team shares.</span> You ask it in Slack, WhatsApp, Telegram or the browser. It does the work, brings the result back to the same chat, and asks before anything hard to undo.</p>
+  <ul class="rules">
+    <li><b>Name the job, the app and the time.</b> "Every Monday at 9 AM, Waka posts last week's store report in #reports."</li>
+    <li><b>Lead with a real ask in a person's own words,</b> then show what Waka did.</li>
+    <li><b>Waka speaks short:</b> what it did, with one number, then the file, then what waits for you. It never narrates its steps.</li>
+    <li><b>The OK is part of the story:</b> "Should I send it?", then "Approved by Mia", then "Sent."</li>
+    <li><b>Open source means something you can do:</b> read the code, or run your own Waka.</li>
+    <li><b>One name per thing.</b> OpenWaka is the product. Waka is the coworker, and it takes "it".</li>
+  </ul>
+  <div class="say" id="say"></div>
+  <ul class="rules">
+    <li><b>No em dashes.</b> No "we're excited", "now live", "the future of", "Less X, more Y" or "Not X. Y."</li>
+    <li><b>A line ships only if</b> a stranger could repeat it, it names a job, an app, a time or a number, and OpenWaka's docs say it is true.</li>
+  </ul>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-head">
+    <div class="eyebrow">About OpenWaka</div>
+    <h2>Copy these</h2>
+    <p class="lead">For press, partner pages, event listings and bios. Every fact comes from openwaka.com and the docs.</p>
+  </div>
+  <h3>Fast facts</h3>
+  <div class="facts">
+    <div class="fact"><b>1,700+</b><span>apps Waka works with, plus any remote MCP server a team adds.</span></div>
+    <div class="fact"><b>4</b><span>places to ask: Slack, WhatsApp, Telegram and web chat.</span></div>
+    <div class="fact"><b>20,000</b><span>free credits for the first team. They never expire.</span></div>
+    <div class="fact"><b>$25</b><span>a month is where team plans start. Teammates cost nothing extra.</span></div>
+    <div class="fact"><b>$0</b><span>in platform fees when a team runs its own Waka.</span></div>
+    <div class="fact"><b>20</b><span>releases shipped on 16 Dec 2026.</span></div>
+    <div class="fact"><b><span class="u">OK</span></b><span>first: Waka asks before it sends, posts, pays or deletes.</span></div>
+    <div class="fact"><b>Open</b><span>source under the OpenWaka License, at github.com/openwaka/openwaka.</span></div>
+  </div>
+  <p class="cap" style="margin-bottom:44px">Last checked on 16 Dec 2026 against openwaka.com, the pricing page, the README and the release notes. Prices and release counts change.</p>
+  <h3>Boilerplates</h3>
+  <div id="about-cards"></div>
+  <div class="usage">
+    <div><b>Using these marks.</b> The Waka face, the ball and the OpenWaka wordmark are OpenWaka's brand marks. Use them as supplied to talk about OpenWaka, and ask the OpenWaka team before a partner lockup or a joint announcement.</div>
+    <div><b>The fonts are free.</b> Outfit, Plus Jakarta Sans, Inter and Geist Mono are all under the SIL Open Font License. The code is open source under the OpenWaka License.</div>
+  </div>
+</section>
+
+<footer>
+  <span>OpenWaka brand assets and guidelines · public edition · v1.0 · 16 Dec 2026</span>
+  <span>Open source at <a href="https://github.com/openwaka/openwaka" target="_blank" rel="noopener">github.com/openwaka/openwaka</a></span>
+</footer>
+
+</div></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const FACE = (disc, eyes, extra = '') => `<svg class="face-svg" viewBox="0 0 64 64" style="width:100%;height:100%"><circle cx="32" cy="32" r="32" fill="${disc}"/><circle class="eye" cx="23" cy="32" r="6.5" fill="${eyes}"/><path class="wink" d="M35 33.5 Q41.5 25.5 48 33.5" fill="none" stroke="${eyes}" stroke-width="5.5" stroke-linecap="round"/>${extra}</svg>`;
+const L = 'files/logo/';
+
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1600); }
+// Downloads: a plain link on a normal website; inside a Claude artifact the frame blocks it, so the file goes through the downloads capability.
+let DL = null, dlReady = false;
+if (window.claude && claude.use) claude.use('downloads').then(d => { DL = d; dlReady = true; }, () => { dlReady = true; });
+document.addEventListener('click', async e => {
+  const a = e.target.closest('a[download]'); if (!a || !window.claude) return;
+  e.preventDefault();
+  if (!DL) { toast(dlReady ? 'Downloads are off in this view. Copy SVG still works.' : 'Getting downloads ready. Try again in a moment.'); return; }
+  const href = a.getAttribute('href');
+  try {
+    const blob = href.endsWith('.zip') ? await buildKit() : await (await fetch(href)).blob();
+    await DL.save({ filename: href.split('/').pop(), data: blob });
+    toast('Saved ' + href.split('/').pop());
+  } catch (err) {
+    const c = err && err.code;
+    toast(c === 'declined' ? 'Not saved' : c === 'rejected_extension' ? 'This file type comes inside the brand kit zip.' : c === 'rate_limited' ? 'One moment, then try again.' : 'Could not save the file here.');
+  }
+});
+// The kit zip, built in the browser from the files this page serves (artifact hosting serves no .zip).
+const KIT = ["files/README.txt", "files/avatar/apple-touch-icon.png", "files/avatar/favicon.ico", "files/avatar/favicon.svg", "files/avatar/openwaka-avatar-blue-1024.png", "files/avatar/openwaka-avatar-black-1024.png", "files/avatar/openwaka-avatar-black.svg", "files/avatar/openwaka-avatar-blue.svg", "files/avatar/openwaka-avatar-white-1024.png", "files/avatar/openwaka-avatar-white.svg", "files/ball/waka-ball-2048.png", "files/ball/waka-ball.svg", "files/colour/openwaka-tokens.css", "files/colour/openwaka-tokens.json", "files/logo/openwaka-face-blue.png", "files/logo/openwaka-face-blue.svg", "files/logo/openwaka-face-colour.png", "files/logo/openwaka-face-colour.svg", "files/logo/openwaka-face-ink.png", "files/logo/openwaka-face-ink.svg", "files/logo/openwaka-face-white.png", "files/logo/openwaka-face-white.svg", "files/logo/openwaka-lockup-blue.png", "files/logo/openwaka-lockup-blue.svg", "files/logo/openwaka-lockup-colour.png", "files/logo/openwaka-lockup-colour.svg", "files/logo/openwaka-lockup-ink.png", "files/logo/openwaka-lockup-ink.svg", "files/logo/openwaka-lockup-white.png", "files/logo/openwaka-lockup-white.svg", "files/logo/openwaka-wordmark-blue.png", "files/logo/openwaka-wordmark-blue.svg", "files/logo/openwaka-wordmark-ink.png", "files/logo/openwaka-wordmark-ink.svg", "files/logo/openwaka-wordmark-white.png", "files/logo/openwaka-wordmark-white.svg", "files/media/openwaka-still-01-reading-websites.jpg", "files/media/openwaka-still-02-slack-approval.jpg", "files/media/openwaka-still-03-whatsapp.jpg", "files/media/openwaka-still-04-orders-sheet.jpg", "files/media/openwaka-still-05-slack-monday-task.jpg", "files/media/openwaka-still-06-end-card.jpg", "files/motion/openwaka-logo-reveal-blue.mp4", "files/motion/openwaka-logo-reveal.mp4", "files/motion/waka-working-loop.mp4"];
+async function buildKit() {
+  toast('Packing the brand kit');
+  if (!window.JSZip) await new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); });
+  const zip = new JSZip(), root = zip.folder('openwaka-brand-kit');
+  await Promise.all(KIT.map(async f => root.file(f.replace(/^files\//, ''), await (await fetch(f)).arrayBuffer())));
+  return zip.generateAsync({ type: 'blob' });
+}
+async function copy(text, what) { try { await navigator.clipboard.writeText(text); toast('Copied ' + what); } catch (e) { toast('Copy is blocked here. Use the download link.'); } }
+
+// asset table
+const ways = [['Colour', 'colour'], ['White', 'white'], ['Ink', 'ink'], ['Blue', 'blue']];
+const rows = [['Lockup', 'face + Waka', 'lockup', ways], ['Face', 'the logo alone', 'face', ways], ['Wordmark', 'Waka', 'wordmark', ways.slice(1)]];
+$('#asset-table tbody').innerHTML = rows.map(([n, d, f, w]) => `<tr><td><b>${n}</b> <span class="mono" style="color:var(--ink-500)">${d}</span></td>` +
+  `<td>${w.map(([a, b]) => `<a href="${L}openwaka-${f}-${b}.svg" download>${a}</a>`).join('')}</td>` +
+  `<td>${w.map(([a, b]) => `<a href="${L}openwaka-${f}-${b}.png" download>${a}</a>`).join('')}</td></tr>`).join('') +
+  `<tr><td><b>Avatar and app icon</b> <span class="mono" style="color:var(--ink-500)">1024 px</span></td><td><a href="files/avatar/openwaka-avatar-blue.svg" download>Blue</a><a href="files/avatar/openwaka-avatar-white.svg" download>White</a><a href="files/avatar/openwaka-avatar-black.svg" download>Black</a></td><td><a href="files/avatar/openwaka-avatar-blue-1024.png" download>Blue</a><a href="files/avatar/openwaka-avatar-white-1024.png" download>White</a><a href="files/avatar/openwaka-avatar-black-1024.png" download>Black</a></td></tr>` +
+  `<tr><td><b>Favicon</b> <span class="mono" style="color:var(--ink-500)">site icon</span></td><td><a href="files/avatar/favicon.svg" download>favicon.svg</a></td><td><a href="files/avatar/favicon.ico" download>favicon.ico</a><a href="files/avatar/apple-touch-icon.png" download>apple-touch-icon</a></td></tr>` +
+  `<tr><td><b>The ball</b> <span class="mono" style="color:var(--ink-500)">mascot</span></td><td><a href="files/ball/waka-ball.svg" download>Ball</a></td><td><a href="files/ball/waka-ball-2048.png" download>Ball</a></td></tr>`;
+
+document.querySelectorAll('[data-copysvg]').forEach(b => b.addEventListener('click', async () => {
+  const t = await (await fetch(b.dataset.copysvg)).text(); copy(t, 'SVG');
+}));
+
+// clear-space diagrams (geometry from raw/geometry.json, in font units)
+const G = { cap: 745, D: 1258.79, gap: 308.28, W: 6973.07, word: 5406, wordH: 957 };
+function diagram(el, w, h, A, band, href, label) {
+  const p = band, pad = band * 0.9, vw = w + 2 * (p + pad), vh = h + 2 * (p + pad), ox = p + pad, oy = p + pad;
+  const sw = A / 160, dash = `${A / 40} ${A / 40}`;
+  let s = `<svg viewBox="0 0 ${vw} ${vh}" xmlns="http://www.w3.org/2000/svg">`;
+  const line = (x1, y1, x2, y2, d) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#8A8A90" stroke-width="${sw}" ${d ? `stroke-dasharray="${dash}"` : ''}/>`;
+  // ink box rules (solid), extended
+  [oy, oy + h].forEach(y => s += line(ox - p - pad * .5, y, ox + w + p + pad * .5, y, false));
+  [ox, ox + w].forEach(x => s += line(x, oy - p - pad * .5, x, oy + h + p + pad * .5, false));
+  // boundary (dashed)
+  [oy - p, oy + h + p].forEach(y => s += line(ox - p - pad * .5, y, ox + w + p + pad * .5, y, true));
+  [ox - p, ox + w + p].forEach(x => s += line(x, oy - p - pad * .5, x, oy + h + p + pad * .5, true));
+  // circles of diameter band
+  const r = p / 2, circ = (cx, cy) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#1029D6" stroke-opacity=".55" stroke-width="${sw}" stroke-dasharray="${dash}"/>`;
+  const nx = Math.max(1, Math.floor(w / p)), x0 = ox + (w - nx * p) / 2 + r;
+  for (let i = 0; i < nx; i++) { s += circ(x0 + i * p, oy - r); s += circ(x0 + i * p, oy + h + r); }
+  const ny = Math.max(1, Math.floor(h / p)), y0 = oy + (h - ny * p) / 2 + r;
+  for (let i = 0; i < ny; i++) { s += circ(ox - r, y0 + i * p); s += circ(ox + w + r, y0 + i * p); }
+  s += `<image href="${href}" x="${ox}" y="${oy}" width="${w}" height="${h}"/>`;
+  if (label) s += `<text x="${vw / 2}" y="${vh - pad * .28}" text-anchor="middle" font-family="Geist Mono, monospace" font-size="${A * .085}" fill="#6E6E73" letter-spacing="${A * .004}">${label}</text>`;
+  el.innerHTML = s + '</svg>';
+}
+diagram($('#cs-lockup'), G.W, G.D, G.D, G.D / 2, L + 'openwaka-lockup-colour.svg', `INK ${G.W.toFixed(0)} × ${G.D.toFixed(0)} · A = ${G.D.toFixed(0)} · CLEAR SPACE ${(G.W + G.D).toFixed(0)} × ${(2 * G.D).toFixed(0)}`);
+$('#cs-lockup-cap').textContent = 'Lockup. Solid rules: the ink box, as tall as the face, which is A. Dashed circles: half an A each, filling the band. Dashed rules: the clear-space boundary.';
+diagram($('#cs-face'), 64, 64, 64, 16, L + 'openwaka-face-colour.svg', '');
+diagram($('#cs-word'), G.word, G.wordH, G.D, G.D / 2, L + 'openwaka-wordmark-ink.svg', '');
+
+// misuse
+const lock = (face, word = L + 'openwaka-wordmark-ink.svg', st = '') => `<div class="mini-lock" style="${st}"><div class="f">${face}</div><img class="w" src="${word}" alt=""></div>`;
+const blueFace = FACE('#1029D6', '#fff');
+const mis = [
+  [false, `<img src="${L}openwaka-lockup-colour.svg" style="width:56%;transform:scaleX(1.45)">`, 'Never stretch, squash or scale one way only.'],
+  [false, `<img src="${L}openwaka-lockup-colour.svg" style="width:68%;transform:rotate(-11deg)">`, 'Never tilt or rotate. The lockup sits level.'],
+  [false, lock(FACE('#8B3DFF', '#fff')), 'Never recolour the face. It is Waka blue, white or one ink.'],
+  [false, lock(`<div style="transform:scaleX(-1);width:100%;height:100%">${blueFace}</div>`), 'Never mirror the face. The wink is on the right.'],
+  [false, lock(FACE('#1029D6', '#fff', '<path d="M22 44 Q32 52 42 44" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>')), 'Never add a mouth or any other feature.'],
+  [false, `<div class="mini-lock"><div class="f">${blueFace}</div><span style="font:400 30px/1 Georgia,serif;margin-left:10px;color:#0A0A0A">OpenWaka</span></div>`, 'Never re-type the wordmark. Use the supplied file.'],
+  [false, `<img src="${L}openwaka-lockup-colour.svg" style="height:40px;filter:drop-shadow(0 6px 8px rgba(16,41,214,.55))">`, 'Never add shadows, glows, outlines or bevels.'],
+  [false, `<div style="position:absolute;inset:0;background:#07178B;display:flex;align-items:center;justify-content:center">${lock(blueFace, L + 'openwaka-wordmark-blue.svg')}</div>`, 'Never put the blue face on Night or a dark ground.'],
+  [false, `<div class="mini-lock"><div class="f" style="width:44px;height:48px"><img src="files/ball/waka-ball.svg" style="width:44px;height:48px"></div><img class="w" src="${L}openwaka-wordmark-ink.svg"></div>`, 'Never put the ball in the lockup. The lockup uses the flat face.'],
+  [true, `<img src="${L}openwaka-lockup-colour.svg" style="height:40px">`, 'Use the supplied lockup, level, at its own proportions.'],
+  [true, `<img src="${L}openwaka-face-colour.svg" style="height:56px">`, 'Use the face alone when space is square or tight.'],
+  [true, `<div style="position:absolute;inset:0;background:#1029D6;display:flex;align-items:center;justify-content:center"><img src="${L}openwaka-lockup-white.svg" style="height:40px"></div>`, 'Switch to White on Waka blue and dark grounds.'],
+];
+$('#misuse-grid').innerHTML = mis.map(([ok, art, t]) => `<div class="mis${ok ? ' ok' : ''}"><div class="stage">${art}</div><p>${t}</p></div>`).join('');
+
+// app logos
+const apps = ['slack', 'whatsapp-site', 'telegram-site', 'gmail', 'google-sheets', 'shopify', 'stripe', 'hubspot', 'notion', 'linear', 'figma', 'salesforce'];
+$('#row-ok').innerHTML = apps.map(a => `<img src="assets/img/logos/${a}.svg" alt="${a.replace('-site', '')}">`).join('');
+$('#row-bad').innerHTML = apps.map((a, i) => `<span class="${i % 3 === 1 ? 'disc' : ''}"><img src="assets/img/logos/${a}.svg" alt=""></span>`).join('');
+
+// colour ramps
+const ramp = [['50', '#F3F5FE'], ['100', '#E3E8FD'], ['200', '#B7C2F8'], ['300', '#7D93F6'], ['400', '#4A5FF0'], ['500 ★', '#1029D6'], ['600', '#0D23BC'], ['700', '#0A1DA2'], ['800 night', '#07178B'], ['900', '#020A54'], ['950', '#01032A']];
+const lum = h => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+const fg = h => lum(h) > .18 ? '#0A0A0A' : '#FFFFFF';
+const strip = (id, arr) => $(id).innerHTML = arr.map(([n, h]) => `<div data-hex="${h}" style="background:${h};color:${fg(h)}"><span>${n}</span><span>${h}</span></div>`).join('');
+strip('#ramp', ramp);
+strip('#neutrals', [['Ink 900', '#0A0A0A'], ['Ink 700', '#3A3A40'], ['Ink 500', '#6E6E73'], ['Ink 300', '#A8A8AE'], ['Line', '#E6E6EA'], ['Wash', '#F1F2F6'], ['White', '#FFFFFF']]);
+const fields = [['Mint', '#A6E0B8', 'Posts about chatting with Waka on a phone. Ink on it, 13.2 : 1. The green WhatsApp logo never sits on it.'], ['Sky', '#A3D2EC', '"Waka works in" app cards. Waka blue on it, 5.6 : 1.'], ['Periwinkle', '#B7C2F8', 'Numbers, sheets, pricing and blog headers. Waka blue on it, 5.2 : 1.'],
+  ['Lilac', '#D9BEDD', 'Opening slides and posts about the team. Ink on it, 11.7 : 1.'], ['Grey', '#E8E8EB', 'The pain before Waka. It cuts to white when Waka arrives.'], ['Paper', '#FDF8EE', 'Only behind the team\u2019s own drawings and one-colour print.']];
+$('#fields').innerHTML = fields.map(([n, h, t]) => `<div class="field" data-hex="${h}"><div class="sw" style="background:${h}">${n}</div><div class="info"><span class="mono">${h}</span>${t}</div></div>`).join('');
+$('#status').innerHTML = [['Done', '#2FB67C', 'A green dot or tick beside "Sent", "Saved" or "Approved".'], ['Failed', '#E5302F', 'A red dot beside a step that failed. Never on prices or money.']]
+  .map(([n, h, t]) => `<div class="field" data-hex="${h}"><div class="sw" style="background:${h};color:${fg(h)}">${n}</div><div class="info"><span class="mono">${h}</span>${t}</div></div>`).join('');
+document.addEventListener('click', e => { const h = e.target.closest('[data-hex]'); if (h) copy(h.dataset.hex, h.dataset.hex); });
+document.querySelectorAll('[data-hex]').forEach(h => {
+  h.tabIndex = 0; h.setAttribute('role', 'button'); h.setAttribute('aria-label', 'Copy ' + h.dataset.hex);
+  h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copy(h.dataset.hex, h.dataset.hex); } });
+});
+// Motion files: under reduced motion, hold the last frame instead of playing.
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.addEventListener('loadedmetadata', () => { v.currentTime = Math.max(0, v.duration - 0.05); }, { once: true }); });
+
+// type scale
+const scale = [['web-h1', '72 / 1.04 / −0.035 em', 'Outfit 600', 'Meet Waka.', 'var(--display)', 600, 40, -0.035],
+  ['web-h2', '52 / 1.06 / −0.03 em', 'Outfit 600', 'Ask once, get it every Monday.', 'var(--display)', 600, 32, -0.03],
+  ['web-h3', '32 / 1.15 / −0.02 em', 'Outfit 600', 'Connect your first app', 'var(--display)', 600, 26, -0.02],
+  ['web-h4', '22 / 1.25 / −0.015 em', 'Outfit 600', 'Scheduled tasks', 'var(--display)', 600, 22, -0.015],
+  ['web-lead', '20 / 1.55 / −0.011 em', 'Inter 400', 'Ask Waka in Slack, WhatsApp, Telegram or web chat.', 'var(--text)', 400, 20, -0.011],
+  ['web-body', '17 / 1.6 / −0.011 em', 'Inter 400', 'Waka checks your orders against current stock and sends back a restock list.', 'var(--text)', 400, 17, -0.011],
+  ['web-small', '14 / 1.45 / 0', 'Inter 500', 'Approved by @Leo', 'var(--text)', 500, 14, 0],
+  ['web-micro', '12 / 1.3 / 0.12 em', 'Geist Mono 500, caps', 'EXAMPLE · BLOOM SHOES', 'var(--mono)', 500, 12, 0.12]];
+$('#scale').innerHTML = scale.map(([t, v, f, ex, ff, fw, fs, ls]) => `<tr><td class="mono">${t}</td><td class="mono">${v}</td><td>${f}</td><td class="ex" style="font-family:${ff};font-weight:${fw};font-size:${fs}px;letter-spacing:${ls}em">${ex}</td></tr>`).join('');
+
+// eases
+const eases = [['Enter', 'power3.out', [.215, .61, .355, 1], 'Things arriving: rise, pop, wipe.'], ['Settle', 'power2.out', [.25, .46, .45, .94], 'A move landing in place.'],
+  ['Move', 'power2.inOut', [.455, .03, .515, .955], 'From one state to the next.'], ['Exit', 'power2.in', [.55, .085, .68, .53], 'Leaving, fast and quiet.']];
+$('#eases').innerHTML = eases.map(([n, g, b, u]) => { const P = (x, y) => `${8 + x * 184},${82 - y * 72}`; return `<div class="ease"><svg viewBox="0 0 200 90"><path d="M8 82H192M8 10V82" stroke="#E6E6EA" stroke-width="1.5"/><path d="M${P(0, 0)} C${P(b[0], b[1])} ${P(b[2], b[3])} ${P(1, 1)}" fill="none" stroke="#1029D6" stroke-width="3" stroke-linecap="round"/></svg><div class="n">${n}</div><div class="u">${u}</div><span class="mono">${g} · cubic-bezier(${b.join(', ')})</span></div>`; }).join('');
+
+// reveal replay
+function play(rv) { rv.classList.remove('play'); void rv.offsetWidth; rv.classList.add('play'); }
+document.querySelectorAll('[data-replay]').forEach(b => b.addEventListener('click', () => play(b.closest('.motion-stage').querySelector('[data-rv]'))));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !e.target.dataset.done) { e.target.dataset.done = 1; play(e.target); } }), { threshold: .6 });
+document.querySelectorAll('[data-rv]').forEach(r => io.observe(r));
+
+// templates
+const tpls = [['t01-x-feature-card', 'X feature card', '1920 × 1080'], ['t02-x-channel-card', 'X channel card', '1920 × 1080'], ['t03-x-stat-card', 'X stat card', '1920 × 1080'],
+  ['t04-credits-square', 'Square post', '1080 × 1080'], ['t05-youtube-thumb', 'YouTube thumbnail', '1280 × 720'], ['t06-og-image', 'Open Graph image', '1200 × 630'],
+  ['t07-x-header', 'X header', '1500 × 500'], ['t08-linkedin-cover-slide', 'LinkedIn cover slide', '1080 × 1350'], ['t09-linkedin-step-slide', 'LinkedIn step slide', '1080 × 1350'],
+  ['t10-article-page', 'Article page', '1440 wide'], ['t11-blog-index', 'Blog index', '1440 wide'], ['t12-end-card', 'Film end card', '1920 × 1080'],
+  ['t13-lower-third', 'Film lower third', '1920 × 1080'], ['t14-changelog-card', 'Changelog card', '1920 × 1080'], ['b01-cover', 'Brand cover board', '1920 × 1080']];
+$('#tpls').innerHTML = tpls.map(([f, n, s]) => `<div class="tpl"><a class="img" href="assets/img/templates/${f}.png" target="_blank" rel="noopener"><img src="assets/img/templates/${f}.jpg" alt="${n}"></a><div class="n">${n}</div><div class="s">${s} · <a href="assets/img/templates/${f}.png" download>PNG</a></div></div>`).join('');
+
+// words
+const say = [['coworker, your team\u2019s AI coworker', 'AI employee, hire, digital worker'], ['asks first, your OK, approve', 'human-in-the-loop, guardrails'], ['does the work, brings it back to the chat', 'autopilot, agentic, 24/7 AI team'],
+  ['connect your apps', 'seamless, frictionless'], ['open source, read the code, run your own', 'unlock, supercharge, transform, unleash'], ['every Monday at 9 AM', 'magic, superpower, game changer']];
+$('#say').innerHTML = `<div class="h">We say</div><div class="h">We don't say</div>` + say.map(([a, b]) => `<div>${a}</div><div class="no">${b}</div>`).join('');
+
+// about
+const about = [['One line · 17 words', 'OpenWaka is an open-source AI coworker your whole team shares, in Slack, WhatsApp, Telegram and web chat.'],
+  ['Short · 48 words', 'OpenWaka is one AI coworker your whole team shares. Ask Waka in Slack, WhatsApp or Telegram, or in web chat. It pulls the data, writes the report, follows up on schedule, and asks before anything hard to undo, like sending an email, requesting a payment or deleting data.'],
+  ['Long · 132 words', 'OpenWaka is one AI coworker your whole team shares. Ask Waka in Slack, WhatsApp or Telegram, or in web chat. It pulls the data, writes the report, follows up on schedule, and asks before anything hard to undo, like sending an email, requesting a payment or deleting data. Set a task once, like a report every Monday at 9 AM, and Waka hands it in on schedule in the same chat. It works with 1,700+ apps and keeps your team\u2019s knowledge saved and shared. The code is open source, so you can read it or deploy your own Waka to your Vercel account. Your first team gets 20,000 free credits that never expire, and teammates cost nothing extra. WhatsApp AI chat works for numbers from Brazil, T\u00fcrkiye, the EU and the EEA.']];
+$('#about-cards').innerHTML = about.map(([n, t], i) => `<div class="copy-card"><div class="top"><span>${n}</span><button data-about="${i}">Copy</button></div><p>${t}</p></div>`).join('');
+document.querySelectorAll('[data-about]').forEach(b => b.addEventListener('click', () => copy(about[+b.dataset.about][1], 'text')));
+
+// zip size
+fetch('openwaka-brand-kit.zip', { method: 'HEAD' }).then(r => { const n = +r.headers.get('content-length'); if (r.ok && n > 10240) { const sz = n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.round(n / 1024) + ' KB'; $('#zip-size').textContent = ' · ' + sz; $('#kit-meta').textContent = sz + ' · ' + $('#kit-meta').textContent; } }).catch(() => {});
+
+// rail highlight
+const links = [...document.querySelectorAll('.rail nav a')];
+const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-30% 0px -60% 0px' });
+document.querySelectorAll('section[id]').forEach(s => so.observe(s));
+</script>
+</body>
+</html>

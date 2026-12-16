@@ -22,7 +22,7 @@ Everything the OpenWaka brand needs, in one place: the logo files, the colours, 
 
 ## The rules in short
 
-- The face leads and "Waka" follows on the right. Use the outlined logo files and never re-type the wordmark.
+- The face leads and "OpenWaka" follows on the right. Use the outlined logo files and never re-type the wordmark.
 - Colour on white and light grounds. White on Waka blue, Night, black and other dark grounds.
 - Write the names as OpenWaka (the product and the company) and Waka (the coworker).
 - Waka blue is `#1029D6`, Night is `#07178B` and the text is ink `#0A0A0A`.
