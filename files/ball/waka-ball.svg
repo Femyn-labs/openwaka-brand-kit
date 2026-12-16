@@ -1,0 +1,42 @@
+<svg width="200" height="224" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 224" role="img" aria-label="Waka, the ball">
+  <!-- The approved glossy ball, redrawn cleaner (16 Dec). The face is the logo's own geometry
+       (eye circle r6.5 at 23,32; wink M35 33.5 Q41.5 25.5 48 33.5, stroke 5.5; viewBox 64) scaled 2.6x
+       onto the sphere's front. Light from the upper left; one bounce light from the floor; one contact shadow. -->
+  <defs>
+    <radialGradient id="wb-body" cx="36%" cy="30%" r="76%">
+      <stop offset="0" stop-color="#6F84F7"/>
+      <stop offset=".30" stop-color="#2A42E4"/>
+      <stop offset=".62" stop-color="#1029D6"/>
+      <stop offset=".88" stop-color="#0A1DA2"/>
+      <stop offset="1" stop-color="#071478"/>
+    </radialGradient>
+    <radialGradient id="wb-bounce" cx="58%" cy="112%" r="46%">
+      <stop offset=".55" stop-color="#7D93F6" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#7D93F6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="wb-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#07178B" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#07178B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wb-feat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E3E8FD"/>
+    </linearGradient>
+    <filter id="wb-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4.5"/></filter>
+    <filter id="wb-feat-shade" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="1.6" stdDeviation="1.2" flood-color="#07178B" flood-opacity=".35"/>
+    </filter>
+    <clipPath id="wb-clip"><circle cx="100" cy="100" r="92"/></clipPath>
+  </defs>
+  <ellipse cx="100" cy="208" rx="70" ry="11" fill="url(#wb-shadow)"/>
+  <circle cx="100" cy="100" r="92" fill="url(#wb-body)"/>
+  <g clip-path="url(#wb-clip)">
+    <circle cx="100" cy="100" r="92" fill="url(#wb-bounce)"/>
+    <ellipse cx="66" cy="52" rx="34" ry="19" transform="rotate(-32 66 52)" fill="#FFFFFF" opacity=".34" filter="url(#wb-soft)"/>
+    <ellipse cx="58" cy="45" rx="8.5" ry="4.6" transform="rotate(-32 58 45)" fill="#FFFFFF" opacity=".8"/>
+  </g>
+  <g id="wb-face" filter="url(#wb-feat-shade)">
+    <circle id="wb-eye" cx="80.6" cy="104" r="16.9" fill="url(#wb-feat)"/>
+    <path id="wb-wink" d="M111.8 107.9 Q128.7 87.1 145.6 107.9" fill="none" stroke="url(#wb-feat)" stroke-width="14.3" stroke-linecap="round"/>
+  </g>
+</svg>
